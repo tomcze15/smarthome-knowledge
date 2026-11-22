@@ -65,6 +65,13 @@ producentem w UE i ma dokumentację, wsparcie i otwarte API.
 
 ### 🔴 Ale uczciwie o różnicy formatu
 
+### 🔴 KOREKTA 2026-11-22 — lokalne API mostka Tedee ma dwa haczyki
+
+Wyżej opisałem API mostka Tedee jako lokalne bez zastrzeżeń. Dokumentacja mówi więcej [DOK — docs.tedee.com/bridge-api]:
+API **włącza się w aplikacji Tedee**, a mostek **musi okresowo mieć internet**, żeby odświeżyć certyfikat.
+Bezterminowo offline i bez aplikacji działa dopiero **Tedee GO 2 przez Matter** — szczegóły w
+[tedee-go2-i-pro-bez-aplikacji.md](tedee-go2-i-pro-bez-aplikacji.md). **Tedee PRO** nie ma Mattera i tej drogi nie ma.
+
 **Tedee, LOQED i Nuki to nakładki na wkładkę**, a nie klamki z czytnikiem linii papilarnych.
 Montują się od wewnątrz na istniejącej wkładce — nie wymagają wymiany zamka ani frezowania
 ([klamki-zamek-wpuszczany-jaki-rozmiar-do-polski.md](klamki-zamek-wpuszczany-jaki-rozmiar-do-polski.md)).

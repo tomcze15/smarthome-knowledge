@@ -16,7 +16,7 @@ Powiązane: [yale-linus-l2-offline-i-api.md](yale-linus-l2-offline-i-api.md) ·
 |---|---|---|
 | **GO 2 z naklejką „Matter Setup Code"** (nowe egzemplarze, 2026) | 🟢 **tak, całkowicie** | Matter po Thread |
 | **GO / GO 2 bez naklejki** (starsze) | 🟡 aplikacja **raz**, potem można ją usunąć | Matter po Thread |
-| **PRO** | 🔴 **nie** — aplikacja raz + internet co najwyżej co ~10 dni | Bridge API albo Bluetooth API |
+| **PRO** | 🔴 **nie** — aplikacja raz + internet co najwyżej co ~10 dni (Bridge/Bluetooth API); przez Apple Home aplikacja raz do kalibracji | Bridge API, Bluetooth API albo HomeKit |
 
 ## 2. 🟢 GO 2 z naklejką — zero aplikacji Tedee [DOK — baza wiedzy Tedee]
 
@@ -72,6 +72,54 @@ Zostają oficjalne drogi Tedee — wszystkie wymagają **zamka dodanego do konta
 
 ➡️ PRO działa offline najwyżej **~10 dni** od ostatniego odświeżenia certyfikatu (dla Bluetooth
 API udokumentowane; dla mostka okres nie jest podany — **[DEDUKCJA]** pewnie ten sam mechanizm).
+
+## 5a. Pełna lektura dokumentacji Cloud API — 2026-11-22 [DOK]
+
+Przeczytane w całości: **168 stron** dokumentacji `tedee-tedee-api-doc.readthedocs-hosted.com`
+(przewodniki, endpointy, struktury, słowniki, informacje o wydaniach).
+
+**Konto i dodanie zamka — tylko aplikacja Tedee:**
+- „Before you can use the API you must create an account first. This can be done using the
+  **mobile tedee app**."
+- **Wszystkie trzy opisane drogi integracji** (Cloud API, Bridge API, Bluetooth) mają ten sam
+  pierwszy warunek: **„Tedee Lock added to your Tedee account"**
+- w dokumentacji **nie ma żadnego endpointu do dodania zamka do konta** — sekcja Lock ma tylko:
+  pobierz, zamknij, otwórz, pull spring, synchronizuj, zmień ustawienia
+- publiczny Swagger ma nieopisany w dokumentacji `POST /my/lock` („Create a new Lock device”)
+  z polami **`signature`** i **`activationCode`** — to dane z aktywacji zamka po Bluetooth, której
+  dokumentacja Bluetooth API **nie opisuje**. To nie jest oficjalna droga integracji → nie bierzemy
+
+**Internet:**
+- Bridge API: „Bridge must have an internet connection to obtain and **periodically refresh**
+  access certificate"
+- Bluetooth: „Your device must have internet connection to refresh access certificate"
+  (certyfikat **10 dni**)
+
+**🔴 Aktualizacje firmware'u — nowy wniosek:**
+słownik zdarzeń ma tylko `224 FirmwareUpdateByBridge` i `225 FirmwareUpdateByMobile`.
+Nie ma zdarzenia aktualizacji przez Matter. **[DEDUKCJA]** GO 2 używany wyłącznie przez Matter
+prawdopodobnie **nie dostanie aktualizacji** bez aplikacji Tedee albo mostka. Słownik zdarzeń to nie
+lista możliwości — **[DO SPRAWDZENIA]** pytaniem do Tedee.
+
+**Oficjalne kanały potwierdzone w słowniku zdarzeń:** Matter (`88–93`), HomeKit (`57–60`),
+Bridge API (`227–235`), link dostępu (`226`, `228`…).
+
+**Przydatne dla modelu biznesowego:**
+- **przeniesienie właściciela urządzenia** (informacje o wydaniach, 22.10 i 4.11.2024): instalator
+  może dodać zamek na swoim koncie i przekazać go klientowi, także kilka urządzeń naraz
+- **linki dostępu** dla gości bez aplikacji i konta — przez chmurę, wymagają organizacji
+- **webhooki** tylko dla integracji OAuth z identyfikatorem klienta od Tedee (formularz, ~2 tygodnie),
+  zamek musi mieć mostek
+- limity: **700 zapytań/godz. na konto**, klucz PAK **1000/godz.**, synchronizacja nie częściej niż co 10–20 s
+- integracje Home Assistant, Homebridge i inne: „**not developed or maintained by Tedee**"
+- typy urządzeń: `2` Lock PRO, `4` Lock GO, `6` DryContact, `8` czujnik drzwi, `10` Keypad PRO
+
+**Apple Home przy PRO [DOK — baza wiedzy Tedee]:** dodanie bez aplikacji (karta z kodem QR w pudełku),
+ale potem stan „Setup Needed” i **kalibracja tylko w aplikacji Tedee**; aktualizacje, kody PIN i ustawienia
+dalej wymagają aplikacji.
+
+**Dry Contact [DOK]:** parowanie i konfiguracja **tylko w aplikacji Tedee** („dry contact configuration
+is now only possible through the mobile app”, 4.11.2024).
 
 ## 6. Porównanie zamków
 

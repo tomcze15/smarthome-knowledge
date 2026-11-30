@@ -26,7 +26,8 @@ Trzy rzeczy wyszły przy okazji:
 - 🔴 Nie rozmawialiśmy jeszcze o trzech tematach, które wynikają wprost z „mózgu w domu”: radio Thread,
   aktualizacje huba u klienta, kopie zapasowe. #do-sprawdzenia
 
-Decyzje nie są jeszcze zatwierdzone. Lista jest w sekcji 6.
+**Stan na 2026-11-30 po odpowiedziach usera:** 6 decyzji zatwierdzonych, 7 do omówienia (sekcja 6).
+Omówienie pięciu z nich: [08-omowienie-lacznosc-serwis-vpn.md](08-omowienie-lacznosc-serwis-vpn.md).
 
 ## 1. Nasz układ w skrócie
 
@@ -132,41 +133,59 @@ Pro mini 249 $ (219 $) [DOK]; Hue Bridge Pro 149,99 $ [DOK — skrót]; Sonoff i
 | Abonament za dodatki | kamery, kopie w chmurze, dokładniejsza historia i raporty energii, asystent AI, zdalna administracja | lista kandydatów do COMFORT / PRO / VIP |
 | Własny rdzeń huba | Homey, Hubitat, Fibaro | zgodne z [../home-assistant-jako-backend-naszego-produktu.md](../home-assistant-jako-backend-naszego-produktu.md) |
 
+### 🔴 KOREKTA 2026-11-30 — „luka sprzętowa” przy Thread to złe określenie
+
+W tabeli wyżej napisałem „luka sprzętowa”. User zwrócił uwagę, że to nie luka: ASUS NUC 14 nie ma ani Zigbee,
+ani Thread, więc radia i tak dokładamy i było to wiadome. Poprawnie: **do zaplanowania są dwa radia**, co user
+zatwierdził w decyzji 13. Sonoff Dongle Max, który podał jako przykład, to jedno radio: pracuje jako Zigbee albo
+jako Thread, a tryb łączony jest oznaczony jako eksperymentalny [DOK — CNX Software, 17.09.2025; szczegóły w
+[08](08-omowienie-lacznosc-serwis-vpn.md), sekcja 7].
+
 ## 6. Decyzje do zatwierdzenia
 
-Stan: **czekają na usera**. Po zatwierdzeniu dopisać `#decyzja` i przenieść karty w Plance do „Ustalone”.
+**Stan na 2026-11-30 po odpowiedziach usera: 6 zatwierdzonych, 7 do omówienia**, punkt 11 to praca, nie decyzja.
+Karty w Plance **nie są jeszcze przeniesione** do „Ustalone”, czeka to na zgodę usera.
+Omówienie punktów 5, 6, 7, 8 i 10: [08-omowienie-lacznosc-serwis-vpn.md](08-omowienie-lacznosc-serwis-vpn.md).
 
 **Dwie główne**
 
-1. Budujemy system z mózgiem w domu, nasza chmura tylko przekazuje wiadomości. Rekomendacja: zatwierdzić.
-2. Piszemy własny rdzeń huba; gotowych programów używamy tylko do radia (Zigbee2MQTT, serwer Matter);
-   Home Assistanta nie wkładamy do środka. Rekomendacja: zatwierdzić. Koszt: każdą markę podłączamy sami.
+1. ✅ #decyzja Budujemy system z mózgiem w domu, nasza chmura tylko przekazuje wiadomości.
+2. ✅ #decyzja Piszemy własny rdzeń huba; gotowych programów używamy tylko do radia (Zigbee2MQTT, serwer Matter);
+   Home Assistanta nie wkładamy do środka. Koszt: każdą markę podłączamy sami.
 
 **Dziewięć kart z Planki**
 
-3. W domu sterowanie bez konta i internetu, konto dopiero do drogi spoza domu. Rekomendacja: tak.
-   Wymaga przestawienia logowania w `sandbox-app`.
-4. Model danych własny, wzorowany na Matterze (urządzenie → część → funkcja). Rekomendacja: zatwierdzić zasadę,
-   10 tematów szczegółowych po kolei.
-5. Telefon poza domem łączy się wprost z serwerem wiadomości (opcja A). Rekomendacja: A, pod warunkiem.
+3. ✅ #decyzja W domu sterowanie bez konta i internetu, konto dopiero do drogi spoza domu.
+   Wymaga przestawienia logowania w `sandbox-app`. Uwaga usera: hub trzyma klucz i sam sprawdza, czy płatny pakiet
+   jest jeszcze opłacony. To zgodne z [../licencja-premium-podpisany-token.md](../licencja-premium-podpisany-token.md).
+4. 💬 Model danych własny, wzorowany na Matterze (urządzenie → część → funkcja). User: to następny etap
+   i fundament systemu, trzeba go zdefiniować i zaakceptować. Kolejka 10 tematów jest w Plance.
+5. 💬 Telefon poza domem łączy się wprost z serwerem wiadomości (opcja A). Rekomendacja: A, pod warunkiem.
+   User zna REST i nie rozumiał opcji. Wyjaśnienie w 08, sekcja 1.
    ⚠️ **[DEDUKCJA]** #pulapka Uprawnień każdej osoby musi pilnować hub także dla poleceń z zewnątrz,
    a każda osoba potrzebuje własnego kanału. Przy jednym wspólnym kanale stanu domownik z ograniczeniami
    zobaczyłby cały dom. To łączy tę kartę z kartami o uprawnieniach i o szyfrowaniu.
-6. Serwer wiadomości na start: Mosquitto na obecnym VPS, z szyfrowaniem i bez połączeń anonimowych.
-   #do-sprawdzenia logowanie tokenem z Supabase wymaga wtyczki.
-7. Serwis tym samym kanałem co sterowanie, tunel tylko na czas zgłoszenia i za zgodą klienta. Rekomendacja: tak.
-8. Na teraz Tailscale, Headscale tylko do testów. Rekomendacja: tak. #do-sprawdzenia cennik i licencja dla firmy.
-9. Szyfrowanie treści telefon ↔ hub: nie w pierwszej wersji, ale format wiadomości ma na nie pozwalać.
-10. To samo urządzenie z dwóch źródeł: dwa wpisy, łączenie tylko po potwierdzeniu, nie w prototypie.
+6. 💬 Serwer wiadomości na start: Mosquitto na obecnym VPS, z szyfrowaniem i bez połączeń anonimowych.
+   User: warto zatwierdzić technologię, interfejsy pozwolą ją potem wymienić. Fakty i rekomendacja w 08, sekcja 2.
+7. 💬 Serwis tym samym kanałem co sterowanie, tunel tylko na czas zgłoszenia i za zgodą klienta.
+   User: tu wyjdzie najwięcej kwestii prawnych. Trzy stopnie dostępu i pytania do prawnika w 08, sekcja 3.
+8. 💬 Na teraz Tailscale, Headscale tylko do testów. User skłania się do rezygnacji z Headscale na rzecz firmy,
+   która się w tym specjalizuje. Cennik i zastrzeżenia sprawdzone w 08, sekcja 4.
+9. ✅ #decyzja Szyfrowanie treści telefon ↔ hub: nie w pierwszej wersji, ale format wiadomości ma na nie pozwalać.
+   Wymaganie od usera: na hubach deweloperskich treść ma być widoczna, więc szyfrowanie da się tam wyłączyć.
+10. 💬 To samo urządzenie z dwóch źródeł: dwa wpisy, łączenie tylko po potwierdzeniu, nie w prototypie.
+    User nie rozumiał opisu. Wyjaśnienie z przykładem w 08, sekcja 5.
 11. Format wiadomości i nazwy kanałów: to praca do wykonania po punktach 4 i 5, nie decyzja.
 
 **Trzy nowe z audytu**
 
-12. Most Matter do Apple, Google i Alexy: planujemy, ale po pierwszej wersji. Model danych ma się dać
+12. ✅ #decyzja Most Matter do Apple, Google i Alexy: planujemy, ale po pierwszej wersji. Model danych ma się dać
     przetłumaczyć na Matter. #do-sprawdzenia koszt certyfikacji mostu w CSA.
-13. Docelowy hub dostaje drugie radio, osobne dla Thread. W prototypie nie trzeba.
-14. Aktualizacje huba i kopie zapasowe omawiamy przed pierwszym hubem u klienta. Kopie w chmurze sprzedają
+13. ✅ #decyzja Docelowy hub dostaje drugie radio, osobne dla Thread. W prototypie nie trzeba.
+    Zob. korektę nad tą sekcją.
+14. 💬 Aktualizacje huba i kopie zapasowe omawiamy przed pierwszym hubem u klienta. Kopie w chmurze sprzedają
     Homey (10 $ rok), Hubitat (25 $ rok) i Home Assistant (w abonamencie), więc to kandydat do płatnego pakietu.
+    User nigdy tego nie robił i chce wyjaśnienia od podstaw, także bez decyzji.
 
 ## 7. 🔴 Do poprawienia w innej notatce
 
@@ -185,7 +204,9 @@ dopisana**, czeka na zgodę usera.
 - Role domowników w Homey, Hubitat, Hue, IKEA, Aqara, Alexa, Tuya, Sonoff, Shelly.
 - Panel energii u Hubitat, IKEA, Aqara, Google, Alexa, Tuya.
 - Czy asystenci głosowi (Siri, Alexa, Asystent Google) działają po polsku.
-- Jak inne marki łączą telefon z chmurą w środku (własne API czy kanał wiadomości). Producenci tego nie opisują.
+- ~~Jak inne marki łączą telefon z chmurą w środku. Producenci tego nie opisują.~~
+  **KOREKTA 2026-11-30:** część producentów to opisuje. Homey, eWeLink, Shelly i AWS IoT mają to w dokumentacji,
+  zob. [08](08-omowienie-lacznosc-serwis-vpn.md), sekcja 1. Nie sprawdziłem pozostałych marek.
 
 ---
 

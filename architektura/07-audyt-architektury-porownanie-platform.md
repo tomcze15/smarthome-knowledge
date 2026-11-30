@@ -1,0 +1,238 @@
+# Audyt architektury: nasz układ na tle 14 marek
+
+Spisane 2026-11-30. Źródło: nasze notatki [01](01-zdalny-dostep-mqtt.md)–[06e](06e-research-propozycja-i-pytania.md),
+Planka (tablica „Architektura i decyzje”, stan 30.11.2026), kod `~/smarthome/core` i `~/smarthome/sandbox/sandbox-app`,
+strony producentów czytane 30.11.2026 (lista na końcu).
+Legenda: [KONWENCJA-NOTATEK.md](../KONWENCJA-NOTATEK.md). Spis: [README.md](README.md).
+
+Wersja graficzna (schematy, tabela 24 cech × 15 kolumn, klikalna lista decyzji):
+<https://claude.ai/artifact/DRxzw2s8S2Tt3duMpNZE34>. Plik źródłowy strony: `~/smarthome/reports/audyt-architektury.html`.
+
+Dodatkowy znacznik w tej notatce: **[DOK — skrót]** znaczy, że treść znam ze streszczenia wyników wyszukiwarki,
+a nie z przeczytanej strony. Przed decyzją zakupową warto otworzyć źródło.
+
+---
+
+## 🎯 Wniosek
+
+Nasz kierunek, czyli **mózg w domu i chmura tylko jako przekaźnik wiadomości**, jest sprawdzony na rynku.
+Tak samo działają Philips Hue, IKEA Dirigera, Fibaro, Homey Pro i Hubitat. **[DEDUKCJA]** Najbliżej naszego planu są
+Homey Pro (wiele protokołów, most Matter) i Fibaro (uprawnienia dla każdej osoby, sprzedaż przez instalatorów).
+
+Trzy rzeczy wyszły przy okazji:
+
+- 🟢 Sterowanie spoza domu bez opłaty to standard. Opłatę za samo sterowanie znalazłem tylko w Home Assistant.
+- 🟢 Start bez konta to rzadkość wśród gotowych produktów, więc możemy się nim wyróżnić.
+- 🔴 Nie rozmawialiśmy jeszcze o trzech tematach, które wynikają wprost z „mózgu w domu”: radio Thread,
+  aktualizacje huba u klienta, kopie zapasowe. #do-sprawdzenia
+
+Decyzje nie są jeszcze zatwierdzone. Lista jest w sekcji 6.
+
+## 1. Nasz układ w skrócie
+
+Szczegóły i uzasadnienia są w notatkach 01–05, tu tylko całość w jednym miejscu.
+
+```text
+                 INTERNET · nasza chmura
+ telefon poza domem ──► serwer wiadomości (MQTT) ◄── serwis firmy (za zgodą klienta)
+                              ▲                        konta i pakiety (Supabase)
+                              │ hub sam otwiera połączenie
+ ─ ─ ─ ─ ─ ─ ─ router klienta: z internetu nie da się wejść ─ ─ ─ ─ ─ ─ ─
+                              │
+ telefon w domu ◄──mDNS, REST + WebSocket──► HUB
+                                              ├─ wejście dla aplikacji: parowanie kluczem, uprawnienia
+                                              ├─ nasz model i logika: urządzenie → część → funkcja
+                                              └─ adaptery: Zigbee2MQTT · Matter · Shelly · kolejne
+                                                     │            │            │
+                                                  Zigbee       Matter      Wi-Fi / LAN
+```
+
+- W domu telefon rozmawia z hubem bezpośrednio. Bez internetu dom działa dalej.
+- Spoza domu wiadomości idą przez nasz serwer. Hub łączy się z nim sam, więc router klienta zostaje zamknięty.
+- Konto jest potrzebne dopiero do drogi „spoza domu” (rekomendacja, czeka na decyzję).
+- Licencja premium to podpisany token, który hub sprawdza sam.
+  Szczegóły: [../licencja-premium-podpisany-token.md](../licencja-premium-podpisany-token.md).
+
+## 2. Stan prac na 30.11.2026
+
+| Element | Stan |
+|---|---|
+| Hub: Zigbee2MQTT, lokalny Mosquitto, nasz program w Dockerze; lista urządzeń pod `GET /devices` | ✅ działa w prototypie (RPi5) |
+| Hub ogłasza się w sieci (mDNS, `_smarthome._tcp`) | ✅ działa w prototypie |
+| Aplikacja Flutter: logowanie Supabase, lista hubów w sieci, lista urządzeń | ✅ działa w prototypie. ⚠️ Logowanie stoi przed szukaniem huba |
+| Stan na żywo i polecenia (WebSocket, włącz/wyłącz) | ❌ nie zbudowane |
+| Parowanie telefonu kluczem, role | ⏳ rekomendacja w [03](03-pierwsze-uruchomienie-i-parowanie.md), czeka na decyzję |
+| Model danych | ⏳ zasada wybrana w [04](04-model-danych-urzadzen.md), 10 tematów w kolejce w Plance |
+| Serwer wiadomości w chmurze, konta, licencja | ustalone, nie zbudowane |
+| Adaptery Matter i Shelly, emulator | ❌ nie zbudowane |
+| Uprawnienia, automatyzacje, historia, pulpity | ❌ nie zaprojektowane |
+| Most Matter do Apple, Google i Alexy | ❌ pomysł z [../wyjasnienie-polnoc-poludnie.md](../wyjasnienie-polnoc-poludnie.md), bez planu |
+| Radio Thread, aktualizacje huba, kopie zapasowe | 🔴 nie omówione |
+
+W Plance w kolumnie „Do decyzji” leży 9 kart, w kolumnie „Ustalone” nie ma żadnej.
+
+## 3. Pięć sposobów budowy systemu
+
+Marki różnią się tym, gdzie stoi mózg, czyli miejsce, które pamięta reguły i podejmuje decyzje. **[DEDUKCJA]**
+Podział jest mój, producenci tak się nie nazywają.
+
+| # | Sposób | Kto | Plusy | Minusy |
+|---|---|---|---|---|
+| 1 | Chmura robi wszystko | Tuya / Smart Life, aplikacja eWeLink, Google i Alexa dla urządzeń spoza Mattera | najtańszy sprzęt, nic nie stoi w domu | bez internetu dom nie słucha; producent może wyłączyć usługę |
+| 2 | Chmura rządzi, hub wykonuje część pracy | SmartThings, Aqara, Google i Alexa dla Mattera; osobno Apple Home (logika w domu, konto w iCloud) | szybkie reakcje, wygoda chmury | aplikacja zwykle nie działa bez internetu; konto obowiązkowe |
+| **3** | **Mózg w domu, chmura przekazuje wiadomości** | **Philips Hue, IKEA Dirigera, Fibaro, Homey Pro, Hubitat, my** | dom działa bez internetu; tania chmura; treść da się zaszyfrować | sami odpowiadamy za hub u klienta: sprzęt, aktualizacje, kopie |
+| 4 | Mózg w domu, zdalnie tunel albo VPN | Home Assistant | zdalnie ten sam panel co w domu | tunel przenosi cały panel; VPN u klienta jest niewygodny |
+| 5 | Bez huba, logika w urządzeniach | Shelly, instalacje typu KNX | działa bez huba | brak jednego miejsca na reguły, historię i uprawnienia |
+
+Nasz układ to sposób 3 z domieszką sposobu 5: reguły i uprawnienia w hubie, a to, co musi zadziałać zawsze,
+zostaje w urządzeniu (zob. „Trzy poziomy odporności” w [../local-first.md](../local-first.md)).
+
+⚠️ U każdego internetu wymagają: powiadomienia na telefon, sterowanie spoza domu, pogoda, asystenci głosowi
+w chmurze i aktualizacje. Homey i Aqara piszą o tym wprost [DOK — Homey Self-Hosted; DOK — skrót: Aqara].
+
+## 4. Co sprawdziłem u marek
+
+Puste miejsce albo [DO SPRAWDZENIA] znaczy, że nie mam źródła z tego audytu.
+
+| Marka | W domu bez internetu | Działa bez konta | Dostęp spoza domu | Abonament | Most Matter |
+|---|---|---|---|---|---|
+| Home Assistant | tak | tak, konto jest na hubie | tunel Home Assistant Link 7,50 € mies. / 75 € rok albo własny VPN [DOK] | Link: zdalny dostęp, kopie poza domem, Alexa i Google, mowa [DOK] | 🔴 nie: „Home Assistant is not a bridge itself” [DOK] |
+| Homey Pro | tak: „always up, even when your internet is down” [DOK] | nie; aktywacja wymaga internetu [DOK dla wersji Self-Hosted] | chmura Homey w cenie [DOK] | kopie w chmurze 10 $ rok; Self-Hosted 4,99 $ mies. albo 149 $ [DOK] | tak, aplikacja Matter Bridge [DOK — skrót] |
+| Hubitat | tak | [DO SPRAWDZENIA] | chmura; zdalne zarządzanie hubem 45 $ rok [DOK] | 45 $ / 25 $ / 45 $, pakiet 63 $ rok [DOK] | nie [DOK — skrót, serwis zewnętrzny] |
+| Fibaro HC3 | tak, logowanie lokalne [DOK — skrót] | tak [DOK — skrót] | chmura i konto FIBARO ID, włączone domyślnie [DOK — skrót] | [DO SPRAWDZENIA] | [DO SPRAWDZENIA] |
+| Philips Hue | tak | dotąd tak; konto ma być obowiązkowe [DOK — skrót] | chmura Hue, wymaga konta [DOK — skrót] | nagrania z kamer | tak [DOK — lista mostów w dokumentacji HA] |
+| IKEA Dirigera | tak [DOK — skrót] | w domu tak | „Control Anywhere” [DOK — skrót] | brak | tak [DOK — lista mostów w dokumentacji HA] |
+| Apple Home | tak | nie, konto Apple z iCloud [DOK] | iCloud i hub domowy [DOK] | iCloud+ do kamer | nie |
+| Aqara (Hub M3) | automatyzacje tak; słońce, lokalizacja, pogoda i powiadomienia wymagają chmury [DOK — skrót] | nie | chmura | nagrania z kamer | tak |
+| SmartThings | rutyny na hubie tak [DOK]; aplikacja nie steruje [OPINIA, forum] | nie | chmura | brak | [DO SPRAWDZENIA] |
+| Google Home | polecenia do urządzeń Matter idą lokalnie [DOK] | nie [DOK] | chmura → hub w domu → urządzenie [DOK] | Google Home Premium, dwa plany [DOK] | nie |
+| Amazon Alexa | mały zestaw poleceń głosem [DOK — skrót] | nie | chmura | Alexa+ | nie |
+| Tuya / Smart Life | wybrane urządzenia; sceny na nowszej bramce Zigbee [DOK — skrót] | nie | chmura | dodatki w aplikacji | [DO SPRAWDZENIA] |
+| Sonoff / eWeLink | tryb LAN: włącz i wyłącz; sceny tylko z iHost [DOK — skrót] | eWeLink nie; iHost tak [DOK — skrót] | chmura | Advanced 9,9 $, Prime 19,9 $ rok [DOK — skrót] | iHost i program CUBE [DOK — skrót] |
+| Shelly | tak, panel WWW i lokalne API [DOK, [../shelly/09-offline-i-chmura.md](../shelly/09-offline-i-chmura.md)] | tak | chmura Shelly, można wyłączyć | Premium 3,99 € mies. / 35,99 € rok [DOK — skrót] | nie dotyczy |
+
+Uprawnienia dla każdej osoby (z researchu 27.10, rozdział 2.11 w [06c](06c-research-trudne-przypadki-2.md),
+plus Fibaro z dziś): pokoje i urządzenia ma tylko **Fibaro** [DOK — skrót]; Apple ma gościa z harmonogramem;
+Google dwie role i dwa przełączniki; w Home Assistant i SmartThings domownik widzi i steruje wszystkim.
+
+Ceny sprzętu sprawdzone 30.11.2026: Home Assistant Green 199 $ / 179 € [DOK]; Homey Pro 449 $ (w promocji 399 $),
+Pro mini 249 $ (219 $) [DOK]; Hue Bridge Pro 149,99 $ [DOK — skrót]; Sonoff iHost 129,90 $ [DOK — skrót].
+
+## 5. Co z tego wynika dla naszych decyzji
+
+| Nasza decyzja albo plan | Co robi rynek | Wniosek [DEDUKCJA] |
+|---|---|---|
+| Mózg w domu, chmura przekazuje wiadomości | Hue, IKEA, Fibaro, Homey Pro, Hubitat | kierunek sprawdzony |
+| Sterowanie spoza domu w pakiecie Basic | opłata tylko w Home Assistant; Hubitat bierze 45 $ za zdalne zarządzanie hubem | potwierdza decyzję z 25.10 |
+| Start w domu bez konta | bez konta: HA, Fibaro, Shelly, w domu IKEA; z kontem: Homey, Apple, Google, Aqara, SmartThings, Tuya | wyróżnik wobec Homey’a |
+| Kanał wiadomości zamiast tunelu | tunel stosuje Home Assistant; Google opisuje drogę chmura → hub → urządzenie | potwierdza decyzję |
+| Uprawnienia dla każdej osoby | Fibaro, częściowo Apple | wyróżnik, ale kosztowny; wbudować w API od początku (06e, punkt 9) |
+| Most Matter | mają Homey, Hue, IKEA, Aqara, iHost; nie mają Home Assistant i Hubitat | bez mostu klient z iPhone’em wybierze Homey’a |
+| Thread | router Thread w hubie mają Homey, IKEA, Aqara, Apple, Google, Amazon | luka sprzętowa: Nuki i Zemismart MT25B działają po Thread |
+| Abonament za dodatki | kamery, kopie w chmurze, dokładniejsza historia i raporty energii, asystent AI, zdalna administracja | lista kandydatów do COMFORT / PRO / VIP |
+| Własny rdzeń huba | Homey, Hubitat, Fibaro | zgodne z [../home-assistant-jako-backend-naszego-produktu.md](../home-assistant-jako-backend-naszego-produktu.md) |
+
+## 6. Decyzje do zatwierdzenia
+
+Stan: **czekają na usera**. Po zatwierdzeniu dopisać `#decyzja` i przenieść karty w Plance do „Ustalone”.
+
+**Dwie główne**
+
+1. Budujemy system z mózgiem w domu, nasza chmura tylko przekazuje wiadomości. Rekomendacja: zatwierdzić.
+2. Piszemy własny rdzeń huba; gotowych programów używamy tylko do radia (Zigbee2MQTT, serwer Matter);
+   Home Assistanta nie wkładamy do środka. Rekomendacja: zatwierdzić. Koszt: każdą markę podłączamy sami.
+
+**Dziewięć kart z Planki**
+
+3. W domu sterowanie bez konta i internetu, konto dopiero do drogi spoza domu. Rekomendacja: tak.
+   Wymaga przestawienia logowania w `sandbox-app`.
+4. Model danych własny, wzorowany na Matterze (urządzenie → część → funkcja). Rekomendacja: zatwierdzić zasadę,
+   10 tematów szczegółowych po kolei.
+5. Telefon poza domem łączy się wprost z serwerem wiadomości (opcja A). Rekomendacja: A, pod warunkiem.
+   ⚠️ **[DEDUKCJA]** #pulapka Uprawnień każdej osoby musi pilnować hub także dla poleceń z zewnątrz,
+   a każda osoba potrzebuje własnego kanału. Przy jednym wspólnym kanale stanu domownik z ograniczeniami
+   zobaczyłby cały dom. To łączy tę kartę z kartami o uprawnieniach i o szyfrowaniu.
+6. Serwer wiadomości na start: Mosquitto na obecnym VPS, z szyfrowaniem i bez połączeń anonimowych.
+   #do-sprawdzenia logowanie tokenem z Supabase wymaga wtyczki.
+7. Serwis tym samym kanałem co sterowanie, tunel tylko na czas zgłoszenia i za zgodą klienta. Rekomendacja: tak.
+8. Na teraz Tailscale, Headscale tylko do testów. Rekomendacja: tak. #do-sprawdzenia cennik i licencja dla firmy.
+9. Szyfrowanie treści telefon ↔ hub: nie w pierwszej wersji, ale format wiadomości ma na nie pozwalać.
+10. To samo urządzenie z dwóch źródeł: dwa wpisy, łączenie tylko po potwierdzeniu, nie w prototypie.
+11. Format wiadomości i nazwy kanałów: to praca do wykonania po punktach 4 i 5, nie decyzja.
+
+**Trzy nowe z audytu**
+
+12. Most Matter do Apple, Google i Alexy: planujemy, ale po pierwszej wersji. Model danych ma się dać
+    przetłumaczyć na Matter. #do-sprawdzenia koszt certyfikacji mostu w CSA.
+13. Docelowy hub dostaje drugie radio, osobne dla Thread. W prototypie nie trzeba.
+14. Aktualizacje huba i kopie zapasowe omawiamy przed pierwszym hubem u klienta. Kopie w chmurze sprzedają
+    Homey (10 $ rok), Hubitat (25 $ rok) i Home Assistant (w abonamencie), więc to kandydat do płatnego pakietu.
+
+## 7. 🔴 Do poprawienia w innej notatce
+
+[../wyjasnienie-polnoc-poludnie.md](../wyjasnienie-polnoc-poludnie.md), sekcja 6, mówi, że w Home Assistant
+„osobny komponent wystawia encje HA jako Matter do Apple i Google”. Oficjalna dokumentacja mówi odwrotnie:
+„Home Assistant is not a bridge itself and it cannot turn existing devices within Home Assistant into Matter
+compatible devices” [DOK — home-assistant.io/integrations/matter, 30.11.2026]. Do Apple Home HA wystawia urządzenia
+osobną integracją HomeKit, a do Google i Alexy przez płatną chmurę. Korekta w tamtej notatce **nie jest jeszcze
+dopisana**, czeka na zgodę usera.
+
+## 8. Czego nie sprawdziłem #do-sprawdzenia
+
+- Fibaro: Zigbee, Matter, Thread, ceny i abonament.
+- Hubitat: czy rejestracja huba wymaga konta; Thread.
+- SmartThings, Tuya: czy są mostem Matter.
+- Role domowników w Homey, Hubitat, Hue, IKEA, Aqara, Alexa, Tuya, Sonoff, Shelly.
+- Panel energii u Hubitat, IKEA, Aqara, Google, Alexa, Tuya.
+- Czy asystenci głosowi (Siri, Alexa, Asystent Google) działają po polsku.
+- Jak inne marki łączą telefon z chmurą w środku (własne API czy kanał wiadomości). Producenci tego nie opisują.
+
+---
+
+## Źródła
+
+Przeczytane 30.11.2026:
+[Nabu Casa: cennik](https://www.nabucasa.com/pricing/) ·
+[HA: zdalny dostęp](https://www.home-assistant.io/docs/configuration/remote/) ·
+[HA: Matter](https://www.home-assistant.io/integrations/matter/) ·
+[HA Green](https://www.home-assistant.io/green/) ·
+[Homey Pro](https://homey.app/en-us/homey-pro/) ·
+[Homey Self-Hosted Server](https://homey.app/en-us/homey-self-hosted-server/) ·
+[Homey Cloud](https://homey.app/en-us/homey-cloud/) ·
+[Hubitat: ceny usług](https://community.hubitat.com/t/introductory-pricing-for-hubitat-services-ending-subscribe-now-and-lock-your-price-for-3-years/152465) ·
+[Hubitat C-8 Pro](https://hubitat.com/products/hubitat-elevation-c-8-pro) ·
+[Apple: hub domowy](https://support.apple.com/en-us/102557) ·
+[Apple: Matter](https://support.apple.com/en-us/102135) ·
+[Google: Matter w Google Home](https://support.google.com/googlehome/answer/13127223?hl=en) ·
+[Google: Home Premium](https://support.google.com/googlenest/answer/9681538?hl=en) ·
+[SmartThings: urządzenia podłączone do huba](https://developer.smartthings.com/docs/devices/hub-connected/get-started)
+
+Ze skrótu wyszukiwarki, 30.11.2026:
+[Homey: Matter Bridge](https://homey.app/en-us/news/introducing-the-matter-bridge-app-for-homey-pro/) ·
+[mosty Matter, porównanie](https://microcontrollerslab.com/?p=46870) ·
+[SmartThings: Local Control](https://blog.smartthings.com/smartthings-updates/smartthings-local-control-faster-more-reliable-device-control-at-home/) ·
+[Aqara: Hub M3](https://www.aqara.com/en/news/aqara-unveils-hub-m3-a-multi-protocol-matter-controller-with-edge-capabilities/) ·
+[Hue Bridge Pro](https://www.philips-hue.com/en-us/p/hue-bridge-pro/046677582111) ·
+[Hue: konta](https://www.philips-hue.com/en-ca/explore-hue/accounts) ·
+[IKEA: bez internetu](https://www.ikea.com/gb/en/customer-service/knowledge/articles/e1966329-18eg-4dc2-96b5-d07385111cgg.html) ·
+[IKEA: spoza domu](https://www.ikea.com/no/en/customer-service/knowledge/articles/37gc2gd8-c0dd-4g10-8df3-67c787g24454.html) ·
+[IKEA: Matter](https://www.ikea.com/us/en/product-guides/ikea-home-smart-system/ikea-matter-compatible-system-pub7ab815e0/) ·
+[Tuya: bramka Zigbee](https://developer.tuya.com/en/docs/iot/Zigbee_Wi-Fi_gateway?id=Kbg4vdcz4bbpr) ·
+[Tuya: Smart Life](https://www.tuya.com/industry-details/smart-life-app-what-it-is-how-it-works-and-what-it-means-for-smart-home-users) ·
+[Sonoff iHost](https://sonoff.tech/en-us/products/sonoff-ihost-smart-home-hub) ·
+[eWeLink: sterowanie w LAN](https://help.ewelink.cc/hc/en-us/articles/61863581103513-How-Does-LAN-Control-Work) ·
+[eWeLink: plany](https://vip.ewelink.cc/) ·
+[eWeLink CUBE](https://ewelink.cc/ewelink-cube/) ·
+[Shelly Premium](https://kb.shelly.cloud/knowledge-base/premium-service) ·
+[Fibaro: instrukcja HC3](https://manuals.fibaro.com/home-center-3/) ·
+[Fibaro: użytkownicy i dostęp](https://manuals.fibaro.com/document/hc3-users-and-access/) ·
+[Fibaro: aktualizacja 5.130.64](https://forum.fibaro.com/topic/63342-fibaro-system-update-513064-for-home-center-3/) ·
+[Alexa: Thread](https://developer.amazon.com/docs/alexaplus/smarthome/thread-support) ·
+[Amazon: Local Voice Control](https://www.amazon.com/gp/help/customer/display.html?nodeId=G8ZWSPSY6BNM5X25) ·
+[Google: Matter i Thread](https://home.google.com/intl/en_uk/get-inspired/matter-and-thread/)
+
+Z researchu 27.10.2026 (rozdział 2.11 w 06c):
+[Apple: udostępnianie domu](https://support.apple.com/102386) ·
+[Google: role](https://support.google.com/googlehome/answer/9155535) ·
+[Samsung: członkowie](https://www.samsung.com/sg/support/mobile-devices/how-to-invite-members-to-a-location-in-samsung-smartthings/) ·
+[HA: dyskusja o uprawnieniach](https://github.com/orgs/home-assistant/discussions/1171)

@@ -23,7 +23,12 @@ User odpowiedział na pięć omówionych decyzji. Dwie zatwierdził, przy trzech
 | 10. Dwa źródła | 💬 sprawdzone u źródeł, rekomendacja bez zmian, czeka na potwierdzenie (sekcja 5) |
 
 Stan całości: 8 decyzji zatwierdzonych, 3 czekają na potwierdzenie, 2 w kolejce (model danych, aktualizacje
-i kopie). Karty w Plance **nie są przeniesione**, czeka to na zgodę usera.
+i kopie).
+
+**Ciąg dalszy 2026-12-12:** user przy wszystkich pięciu potwierdzeniach zaznaczył „mam jeszcze pytania”, wybrał
+model danych jako następny temat i zgodził się na cztery porządki (Planka, commit folderu, korekta, notatka
+prawna), które są zrobione. Odpowiedzi na jego pytania:
+[10-omowienie-runda-3-proces-dane-kopie.md](10-omowienie-runda-3-proces-dane-kopie.md).
 
 ## 1. Decyzja 5: co idzie REST-em, a co stałym połączeniem
 
@@ -212,8 +217,8 @@ a decyduje człowiek. Nie w prototypie.
 
 - Potwierdzenia usera do punktów 5, 6, 7, 8 i 10 oraz wybór następnego tematu: model danych (4) albo
   aktualizacje i kopie (14). Przyciski są na stronie.
-- Czeka na zgodę usera: karty w Plance, commit folderu `architektura/` (01–06e, README), korekta
-  w `wyjasnienie-polnoc-poludnie.md`, osobna notatka prawna do dziesięciu pytań.
+- ✅ Zrobione 2026-12-12 za zgodą usera: karty w Plance, commit folderu `architektura/` (01–06e, README), korekta
+  w `wyjasnienie-polnoc-poludnie.md`, notatka prawna [11](11-pytania-prawne-dostep-serwisowy.md).
 
 ---
 

@@ -175,6 +175,18 @@ Gdybyś zbierał przez Matter, musiałbyś czekać, aż producenci zaktualizują
 setki innych), a osobny komponent wystawia encje HA jako Matter do Apple i Google.
 Bogactwo w środku, wspólny mianownik na zewnątrz.
 
+> 🔴 **KOREKTA 2026-12-12:** zdanie o Home Assistant jest błędne w drugiej połowie. Home Assistant **nie jest
+> mostem Matter**. Oficjalna dokumentacja: „Home Assistant is not a bridge itself and it cannot turn existing
+> devices within Home Assistant into Matter compatible devices” **[DOK — home-assistant.io/integrations/matter,
+> czytane 30.11.2026]**. Home Assistant jest kontrolerem Mattera, czyli urządzenia Matter przyjmuje, ale swoich
+> urządzeń jako Matter nie wystawia. Do Apple Home wystawia je osobną integracją HomeKit, a do Google i Alexy
+> przez płatną chmurę **[DOK — skrót, za audytem z 30.11.2026]**.
+>
+> Co zostaje prawdą: pierwsza połowa zdania (integracje pobierają natywnie) i cała zasada „bogactwo w środku,
+> wspólny mianownik na zewnątrz”. Przykładami mostu Matter są Aqara Hub M3 niżej oraz Homey Pro, Hue, IKEA
+> i Sonoff iHost. Zestawienie marek:
+> [architektura/07-audyt-architektury-porownanie-platform.md](architektura/07-audyt-architektury-porownanie-platform.md).
+
 **Aqara Hub M3** — gada ze swoimi czujnikami po Zigbee, a wystawia je jako urządzenia
 Matter. Klient kupuje tanie czujniki Zigbee i widzi je w Apple Home.
 

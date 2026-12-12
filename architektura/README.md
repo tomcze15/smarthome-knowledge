@@ -1,0 +1,49 @@
+# Architektura produktu — spis
+
+Ustalenia z rozmów o tym, jak hub, aplikacja i chmura mają ze sobą współpracować.
+Spisane 2026-10-27 z rozmów z 25–27.10.2026.
+Legenda: [KONWENCJA-NOTATEK.md](../KONWENCJA-NOTATEK.md).
+
+Zadania i otwarte decyzje są w **Plance**: projekt „Smart Home”, tablice Aplikacja mobilna, Hub,
+Chmura oraz Architektura i decyzje. Notatki mówią **dlaczego**, Planka mówi **co dalej**.
+
+---
+
+| Plik | O czym | Stan |
+|---|---|---|
+| [01-zdalny-dostep-mqtt.md](01-zdalny-dostep-mqtt.md) | jak telefon steruje domem spoza domu: hub łączy się z chmurą, nie odwrotnie | ✅ kierunek ustalony, szczegóły otwarte |
+| [02-tailscale-headscale-serwis.md](02-tailscale-headscale-serwis.md) | ceny Tailscale, kiedy Headscale, jak firma serwisuje huby klientów | ✅ |
+| [03-pierwsze-uruchomienie-i-parowanie.md](03-pierwsze-uruchomienie-i-parowanie.md) | pierwsze podłączenie bez internetu i bez QR na obudowie, klucze, role | ⏳ rekomendacja, czeka na decyzję |
+| [04-model-danych-urzadzen.md](04-model-danych-urzadzen.md) | czym jest „urządzenie”: nasz model na szkielecie Mattera | ⏳ w trakcie omawiania |
+| [05-emulator-urzadzen.md](05-emulator-urzadzen.md) | udawane urządzenia Zigbee do testów bez sprzętu | ✅ kierunek ustalony |
+| [07-audyt-architektury-porownanie-platform.md](07-audyt-architektury-porownanie-platform.md) | cały układ na jednym schemacie, 5 sposobów budowy systemu, 14 marek, lista 14 decyzji | 12.12.2026: 8 zatwierdzonych, 3 czekają na potwierdzenie, 2 w kolejce |
+| [08-omowienie-lacznosc-serwis-vpn.md](08-omowienie-lacznosc-serwis-vpn.md) | omówienie decyzji 5, 6, 7, 8 i 10: telefon poza domem (A czy B), Mosquitto czy EMQX, trzy stopnie serwisu, Tailscale, dwa źródła; Homey jako konkurent | 12.12.2026: user odpowiedział, ciąg dalszy w 09 |
+| [09-omowienie-runda-2-serwis-vpn-identyfikatory.md](09-omowienie-runda-2-serwis-vpn-identyfikatory.md) | runda 2: co REST-em, a co wiadomościami; trzy środowiska; co hub robi sam, a co technik; Tailscale to VPN; wspólny numer urządzenia i jak scalają (albo nie) HA, Google, Alexa, Tuya, Sonoff, Aqara | ⏳ czeka na potwierdzenia usera |
+
+### Research: model danych urządzeń (2026-10-27)
+
+Jeden raport podzielony na 5 części, czytać po kolei. Ok. 230 źródeł, oznaczenia [DOK]/[OPINIA]/[DEDUKCJA].
+
+| Plik | Co zawiera | Stan |
+|---|---|---|
+| [06a-research-przeglad-platform.md](06a-research-przeglad-platform.md) | W skrócie + tabela 22 platform i standardów (rozdział 1) | ✅ |
+| [06b-research-trudne-przypadki-1.md](06b-research-trudne-przypadki-1.md) | części, multisensory, role właściwości, jednostki, funkcje producenta, wersjonowanie, zdarzenia, dostępność (2.1–2.8) | ✅ |
+| [06c-research-trudne-przypadki-2.md](06c-research-trudne-przypadki-2.md) | tożsamość, pokoje i grupy, uprawnienia, wiele źródeł, energia, sceny, nazwy, komunikacja (2.9–2.16) | ✅ |
+| [06d-research-antywzorce.md](06d-research-antywzorce.md) | co praktycy chwalą i krytykują, oś czasu migracji, antywzorce A1–A15 (rozdział 3) | ✅ |
+| [06e-research-propozycja-i-pytania.md](06e-research-propozycja-i-pytania.md) | 🎯 propozycja modelu, odrzucone alternatywy, co ustalić od razu, 14 otwartych pytań (rozdziały 4–5) | ⏳ do omówienia |
+
+Materiały źródłowe researchu (surowe notatki 5 wątków):
+[standardy i protokoły](../../research_notes/Model%20danych%20urządzeń%20smart%20home/standardy_i_protokoly.md) ·
+[platformy hubowe](../../research_notes/Model%20danych%20urządzeń%20smart%20home/platformy_hubowe.md) ·
+[ekosystemy chmurowe](../../research_notes/Model%20danych%20urządzeń%20smart%20home/ekosystemy_chmurowe.md) ·
+[opinie praktyków](../../research_notes/Model%20danych%20urządzeń%20smart%20home/opinie_praktykow_i_antywzorce.md) ·
+[trudne przypadki](../../research_notes/Model%20danych%20urządzeń%20smart%20home/trudne_przypadki.md)
+
+## Powiązane spoza folderu
+
+- [../local-first.md](../local-first.md) — co działa, gdy pada internet
+- [../licencja-premium-podpisany-token.md](../licencja-premium-podpisany-token.md) — premium offline
+- [../home-assistant-jako-backend-naszego-produktu.md](../home-assistant-jako-backend-naszego-produktu.md) — własny model domenowy, HA jako wymienialny adapter
+- [../wyjasnienie-polnoc-poludnie.md](../wyjasnienie-polnoc-poludnie.md) — dlaczego telefon nie gada z lokalnym MQTT
+- [../matter/README.md](../matter/README.md) — Matter od podstaw
+- `~/smarthome/sandbox/BRIEF-APKA.md` — brief aplikacji; ⚠️ §7 („NIE logowanie Google”) nie uwzględnia jeszcze ustaleń z tego folderu

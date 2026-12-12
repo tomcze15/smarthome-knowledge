@@ -26,8 +26,9 @@ Trzy rzeczy wyszły przy okazji:
 - 🔴 Nie rozmawialiśmy jeszcze o trzech tematach, które wynikają wprost z „mózgu w domu”: radio Thread,
   aktualizacje huba u klienta, kopie zapasowe. #do-sprawdzenia
 
-**Stan na 2026-11-30 po odpowiedziach usera:** 6 decyzji zatwierdzonych, 7 do omówienia (sekcja 6).
-Omówienie pięciu z nich: [08-omowienie-lacznosc-serwis-vpn.md](08-omowienie-lacznosc-serwis-vpn.md).
+**Stan na 2026-12-12 po dwóch rundach odpowiedzi usera:** 8 decyzji zatwierdzonych, 3 czekają na potwierdzenie,
+2 w kolejce (sekcja 6). Omówienie: [08-omowienie-lacznosc-serwis-vpn.md](08-omowienie-lacznosc-serwis-vpn.md)
+i [09-omowienie-runda-2-serwis-vpn-identyfikatory.md](09-omowienie-runda-2-serwis-vpn-identyfikatory.md).
 
 ## 1. Nasz układ w skrócie
 
@@ -143,9 +144,11 @@ jako Thread, a tryb łączony jest oznaczony jako eksperymentalny [DOK — CNX S
 
 ## 6. Decyzje do zatwierdzenia
 
-**Stan na 2026-11-30 po odpowiedziach usera: 6 zatwierdzonych, 7 do omówienia**, punkt 11 to praca, nie decyzja.
+**Stan na 2026-12-12: 8 zatwierdzonych, 3 czekają na potwierdzenie (⏳), 2 w kolejce (💬)**, punkt 11 to praca,
+nie decyzja. Odpowiedzi usera: 30.11.2026 (pierwsza runda) i 12.12.2026 (druga runda).
 Karty w Plance **nie są jeszcze przeniesione** do „Ustalone”, czeka to na zgodę usera.
-Omówienie punktów 5, 6, 7, 8 i 10: [08-omowienie-lacznosc-serwis-vpn.md](08-omowienie-lacznosc-serwis-vpn.md).
+Omówienie punktów 5, 6, 7, 8 i 10: [08](08-omowienie-lacznosc-serwis-vpn.md), ciąg dalszy po odpowiedziach
+z 12.12 w [09](09-omowienie-runda-2-serwis-vpn-identyfikatory.md).
 
 **Dwie główne**
 
@@ -160,21 +163,30 @@ Omówienie punktów 5, 6, 7, 8 i 10: [08-omowienie-lacznosc-serwis-vpn.md](08-om
    jest jeszcze opłacony. To zgodne z [../licencja-premium-podpisany-token.md](../licencja-premium-podpisany-token.md).
 4. 💬 Model danych własny, wzorowany na Matterze (urządzenie → część → funkcja). User: to następny etap
    i fundament systemu, trzeba go zdefiniować i zaakceptować. Kolejka 10 tematów jest w Plance.
-5. 💬 Telefon poza domem łączy się wprost z serwerem wiadomości (opcja A). Rekomendacja: A, pod warunkiem.
-   User zna REST i nie rozumiał opcji. Wyjaśnienie w 08, sekcja 1.
+5. ✅ #decyzja (2026-12-12) Telefon poza domem łączy się wprost z serwerem wiadomości (opcja A).
+   User 30.11: zna REST i nie rozumiał opcji, wyjaśnienie w 08, sekcja 1. User 12.12: zatwierdzam, REST zostaje
+   do podstawowych rzeczy. ⏳ Czeka doprecyzowanie: REST do chmury tylko dla konta, wszystko o domu z huba
+   (09, sekcja 1).
    ⚠️ **[DEDUKCJA]** #pulapka Uprawnień każdej osoby musi pilnować hub także dla poleceń z zewnątrz,
    a każda osoba potrzebuje własnego kanału. Przy jednym wspólnym kanale stanu domownik z ograniczeniami
    zobaczyłby cały dom. To łączy tę kartę z kartami o uprawnieniach i o szyfrowaniu.
-6. 💬 Serwer wiadomości na start: Mosquitto na obecnym VPS, z szyfrowaniem i bez połączeń anonimowych.
-   User: warto zatwierdzić technologię, interfejsy pozwolą ją potem wymienić. Fakty i rekomendacja w 08, sekcja 2.
-7. 💬 Serwis tym samym kanałem co sterowanie, tunel tylko na czas zgłoszenia i za zgodą klienta.
-   User: tu wyjdzie najwięcej kwestii prawnych. Trzy stopnie dostępu i pytania do prawnika w 08, sekcja 3.
-8. 💬 Na teraz Tailscale, Headscale tylko do testów. User skłania się do rezygnacji z Headscale na rzecz firmy,
-   która się w tym specjalizuje. Cennik i zastrzeżenia sprawdzone w 08, sekcja 4.
+6. ✅ #decyzja (2026-12-12) Serwer wiadomości: Mosquitto, z szyfrowaniem i bez połączeń anonimowych.
+   Trzy środowiska w wersji usera: lokalne na localhost, DEV (przedprodukcyjne) na obecnym VPS, produkcja na
+   osobnej maszynie przed pierwszym klientem. Fakty w 08, sekcja 2. ⏳ Czeka uzupełnienie: DEV i produkcja
+   niczego nie dzielą (09, sekcja 2).
+7. ⏳ Serwis tym samym kanałem co sterowanie, tunel tylko na czas zgłoszenia i za zgodą klienta.
+   User 30.11: tu wyjdzie najwięcej kwestii prawnych (08, sekcja 3). User 12.12: kopie i logi nie mogą czekać na
+   zgłoszenie klienta. Nowa wersja zasady (co hub robi sam, a co technik) czeka na potwierdzenie: 09, sekcja 3.
+8. ⏳ Na teraz Tailscale, Headscale tylko do testów. User 30.11: skłania się do rezygnacji z Headscale na rzecz
+   firmy, która się w tym specjalizuje (08, sekcja 4). User 12.12: „a Tailscale to nie VPN?”. Poprawione zdanie
+   czeka na potwierdzenie: Tailscale to nasz VPN do naszych maszyn, żaden hub klienta nie należy na stałe do
+   żadnego VPN (09, sekcja 4).
 9. ✅ #decyzja Szyfrowanie treści telefon ↔ hub: nie w pierwszej wersji, ale format wiadomości ma na nie pozwalać.
    Wymaganie od usera: na hubach deweloperskich treść ma być widoczna, więc szyfrowanie da się tam wyłączyć.
-10. 💬 To samo urządzenie z dwóch źródeł: dwa wpisy, łączenie tylko po potwierdzeniu, nie w prototypie.
-    User nie rozumiał opisu. Wyjaśnienie z przykładem w 08, sekcja 5.
+10. ⏳ To samo urządzenie z dwóch źródeł: dwa wpisy, łączenie tylko po potwierdzeniu, nie w prototypie.
+    User 30.11: nie rozumiał opisu (08, sekcja 5). User 12.12: czy nie da się wyciągnąć wspólnego numeru i jak
+    robią to inni. Zestawienie i ta sama rekomendacja z zasadą „jedna droga na model” czekają na potwierdzenie:
+    09, sekcja 5.
 11. Format wiadomości i nazwy kanałów: to praca do wykonania po punktach 4 i 5, nie decyzja.
 
 **Trzy nowe z audytu**

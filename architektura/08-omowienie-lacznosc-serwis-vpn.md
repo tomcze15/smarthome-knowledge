@@ -13,8 +13,12 @@ Wersja graficzna (schemat opcji A i B, schemat dwóch źródeł, przyciski odpow
 
 ## 🎯 Wniosek
 
-User oznaczył 7 decyzji z audytu jako „chcę omówić”. Ta notatka omawia pięć z nich. **Żadna nie jest jeszcze
-zatwierdzona**: rekomendacje czekają na odpowiedź usera. Model danych (decyzja 4) oraz aktualizacje i kopie (14)
+**Stan na 2026-12-12:** user odpowiedział. Decyzje 5 i 6 zatwierdzone, przy 7, 8 i 10 padły pytania.
+Ciąg dalszy i dwie korekty do tej notatki:
+[09-omowienie-runda-2-serwis-vpn-identyfikatory.md](09-omowienie-runda-2-serwis-vpn-identyfikatory.md).
+
+User oznaczył 7 decyzji z audytu jako „chcę omówić”. Ta notatka omawia pięć z nich. W dniu spisania (30.11)
+żadna nie była zatwierdzona: rekomendacje czekały na odpowiedź usera. Model danych (decyzja 4) oraz aktualizacje i kopie (14)
 są osobnymi tematami w kolejce.
 
 | Decyzja | Rekomendacja **[DEDUKCJA]** |
@@ -108,6 +112,9 @@ niezawodności albo logowanie samym tokenem.
 
 **Uwaga usera:** tu wyjdzie najwięcej kwestii prawnych.
 
+🔴 **KOREKTA 2026-12-12:** wpis „po zgłoszeniu klienta” przy stopniu 2 był za szeroki. Kopie i dane techniczne
+hub wysyła sam, na podstawie umowy. Poprawny podział: 09, sekcja 3.
+
 Propozycja **[DEDUKCJA]**: trzy stopnie dostępu, każdy do sprawdzenia prawnie osobno.
 
 | Stopień | Co robimy | Co widzimy | Kiedy |
@@ -145,6 +152,10 @@ które się w tym specjalizują?
 - Tailscale, cennik [DOK]: Personal 0 $, do 6 użytkowników, 50 zasobów otagowanych (kolejne 1 $ miesięcznie),
   **zastrzeżony do użytku niekomercyjnego**; Standard 8 $ za użytkownika miesięcznie; Premium 18 $.
   To odpowiada na #do-sprawdzenia z notatki 02: darmowy plan nie jest dla firmy.
+
+🔴 **KOREKTA 2026-12-12:** zdanie „Hubów klientów nie podłączamy do VPN” było nieprecyzyjne, bo Tailscale też
+jest VPN-em. Poprawnie: w naszym VPN są tylko nasze maszyny, a żaden hub klienta nie należy na stałe do żadnego
+VPN. Wyjaśnienie: 09, sekcja 4.
 
 **Rekomendacja [DEDUKCJA]:** Tailscale zostaje dla naszych maszyn (komputery, VPS, huby testowe). Headscale nie
 używamy. Gdy to zacznie być działalność firmy: plan Standard. Hubów klientów nie podłączamy do VPN (decyzja 7).

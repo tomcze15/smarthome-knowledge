@@ -114,7 +114,7 @@ sam”, a w znalezisku obok, że spis bezpieczniej oprzeć na zgodzie. Te zdania
   sent is also printed to your log so you can always see what was shared”. To ostatnie warto skopiować.
 - Nie wiem, jaki odsetek klientów się zgodzi. Nie szukałem takich liczb. #do-sprawdzenia
 
-**Nowa wersja zasady 7 do potwierdzenia:** hub sam wysyła tylko to, co jest potrzebne do usługi, którą klient
+**Nowa wersja zasady 7 (✅ zatwierdzona przez usera 2026-12-15 wieczorem, sekcja 7):** hub sam wysyła tylko to, co jest potrzebne do usługi, którą klient
 kupił. O spis urządzeń i statystykę bez nazw pyta raz, przy pierwszym uruchomieniu, a przełącznik zostaje
 w ustawieniach. Życie domu zostaje na hubie; technik sięga po nie przy zgłoszeniu albo alarmie i zostawia ślad.
 Na zdalną konsolę klient zgadza się w aplikacji, na stronie konta, przyciskiem na hubie albo z góry, w pakiecie
@@ -163,13 +163,30 @@ w sumie za chwilę”.
 - Strona o modelu danych skończy się szkicem „co z tego wynika dla folderów”. Budowa `core` dostanie własną stronę.
 - Karta w Plance: „Budowa core: schemat folderów i modułów”.
 
-## 6. Co dalej
+## 6. Co dalej (stan sprzed odpowiedzi usera; ciąg dalszy w sekcji 7)
 
 - Potwierdzenia usera: punkty 7 i 6 oraz trzy kierunki (role, klucz, kolejność tematów). Przyciski są na stronie.
 - **Następny temat: model danych (4).** Wciąż brakuje listy urządzeń Shelly i Sonoff, które przyszły do usera.
   W notatkach i w Plance jej nie ma (sprawdzone 15.12.2026).
 - Po stronie usera: wyłączyć nieużywany serwer Headscale w Oracle Cloud.
 - Do sprawdzenia na NUC-u: czy krótkie naciśnięcie przycisku zasilania da się odczytać w programie. #do-sprawdzenia
+
+## 7. Ciąg dalszy 2026-12-15 wieczorem: odpowiedzi usera na rundę 4
+
+| Punkt | Odpowiedź usera | Co z tego wynika |
+|---|---|---|
+| 07 · serwis | zatwierdzam | ✅ #decyzja. Karta w Plance w „Ustalone”. Obowiązuje „nowa wersja zasady 7” z końca sekcji 2. |
+| 06 · środowiska i CI/CD | zatwierdzam | ✅ uzupełnienie zamknięte. Proces jako lekcje, równolegle. |
+| H · role i zakresy | „zapisz jako kierunek, szczegóły przy panelu serwisowym” | kierunek. Reguła o programiście **nie jest przesądzona** („nie bierz tego tak dosłownie, to jeszcze zdecydujemy”). |
+| I · klucz do kopii | „zawsze u nas, bez wyboru” | wybór usera wbrew rekomendacji z sekcji 3. Formalna decyzja w temacie 14. |
+| J · kolejność | „najpierw budowa core” | **KOREKTA sekcji 5:** kolejność to budowa `core` → model danych. Ciąg dalszy: [13](13-budowa-core-koncepcja.md). |
+| statystyka | „na dzisiaj wszystko będziemy wysyłać, w trakcie tworzenia; potem pomyśli się, co z tym fantem” | Zasada 7 bez zmian, bo dotyczy hubów u klientów. Przełącznik zgody musi działać przed pierwszym hubem u klienta. **[DEDUKCJA]** z sekcji 2. |
+
+Do omówienia w temacie 14 po wyborze „zawsze u nas”:
+
+- zasady z sekcji 3 zostają: klucze osobno od kopii, użycie z powodem i ze śladem, tylko administrator systemu;
+- w regulaminie i materiałach nie możemy obiecywać, że kopii nie da się u nas odczytać; **[DEDUKCJA]**
+- co dzieje się z kluczem, gdy klient rezygnuje z usługi.
 
 ---
 

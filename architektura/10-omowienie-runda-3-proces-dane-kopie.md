@@ -26,6 +26,10 @@ jako następny temat i dał cztery zgody na porządki (A–D).
 
 Stan decyzji bez zmian: 8 zatwierdzonych, 3 czekają na potwierdzenie, 2 w kolejce.
 
+**Ciąg dalszy 2026-12-15:** user zatwierdził punkty 5 i 10, przy 8 napisał „spoko”, przy 6 i 7 zostały pytania.
+Odpowiedzi i 🔴 korekta do sekcji 3.3 (spis urządzeń po zgodzie, nie „zawsze”):
+[12-omowienie-runda-4-role-statystyka-klucz.md](12-omowienie-runda-4-role-statystyka-klucz.md).
+
 **Zrobione za zgodą usera 2026-12-12:** A karty w Plance (3, 5, 6, 9 w „Ustalone”, nowe karty dla 1, 2, 12, 13,
 14 i dla procesu); B folder `architektura/` w repozytorium (commit 365dee6); C korekta
 w [../wyjasnienie-polnoc-poludnie.md](../wyjasnienie-polnoc-poludnie.md); D notatka prawna 11.
@@ -168,6 +172,9 @@ Będzie widać. To nie ma związku z VPN ani ze zdalną konsolą.
 - Przy łączeniu hub zostawia „ostatnią wolę” („Will Message”); serwer ogłasza ją, gdy połączenie zniknie bez
   pożegnania [DOK — MQTT 5.0, 3.1.2.5].
 - Panel serwisowy: lista hubów z kropką żyje / nie żyje i stanem zdrowia. Zdalna konsola to rzadki trzeci stopień.
+
+🔴 **KOREKTA 2026-12-15:** zdanie „spis urządzeń hub wysyła sam” gryzło się ze znaleziskiem z sekcji 3.3.
+Poprawiona wersja zasady jest w [12](12-omowienie-runda-4-role-statystyka-klucz.md), sekcja 2.
 
 **Nowa wersja zasady do potwierdzenia:** dane dzielimy na trzy koszyki. Techniczne i spis urządzeń hub wysyła sam.
 Statystykę bez nazw klient może wyłączyć. Życie domu zostaje na hubie; technik sięga po nie przy zgłoszeniu albo

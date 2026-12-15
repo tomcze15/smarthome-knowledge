@@ -16,11 +16,12 @@ Chmura oraz Architektura i decyzje. Notatki mówią **dlaczego**, Planka mówi *
 | [03-pierwsze-uruchomienie-i-parowanie.md](03-pierwsze-uruchomienie-i-parowanie.md) | pierwsze podłączenie bez internetu i bez QR na obudowie, klucze, role | ⏳ rekomendacja, czeka na decyzję |
 | [04-model-danych-urzadzen.md](04-model-danych-urzadzen.md) | czym jest „urządzenie”: nasz model na szkielecie Mattera | ⏳ w trakcie omawiania |
 | [05-emulator-urzadzen.md](05-emulator-urzadzen.md) | udawane urządzenia Zigbee do testów bez sprzętu | ✅ kierunek ustalony |
-| [07-audyt-architektury-porownanie-platform.md](07-audyt-architektury-porownanie-platform.md) | cały układ na jednym schemacie, 5 sposobów budowy systemu, 14 marek, lista 14 decyzji | 12.12.2026: 8 zatwierdzonych, 3 czekają na potwierdzenie, 2 w kolejce; następny temat: model danych |
+| [07-audyt-architektury-porownanie-platform.md](07-audyt-architektury-porownanie-platform.md) | cały układ na jednym schemacie, 5 sposobów budowy systemu, 14 marek, lista 14 decyzji | 15.12.2026: 10 zatwierdzonych, 1 czeka na potwierdzenie, 2 w kolejce; następny temat: model danych, po nim budowa core |
 | [08-omowienie-lacznosc-serwis-vpn.md](08-omowienie-lacznosc-serwis-vpn.md) | omówienie decyzji 5, 6, 7, 8 i 10: telefon poza domem (A czy B), Mosquitto czy EMQX, trzy stopnie serwisu, Tailscale, dwa źródła; Homey jako konkurent | 12.12.2026: user odpowiedział, ciąg dalszy w 09 |
 | [09-omowienie-runda-2-serwis-vpn-identyfikatory.md](09-omowienie-runda-2-serwis-vpn-identyfikatory.md) | runda 2: co REST-em, a co wiadomościami; trzy środowiska; co hub robi sam, a co technik; Tailscale to VPN; wspólny numer urządzenia i jak scalają (albo nie) HA, Google, Alexa, Tuya, Sonoff, Aqara | 12.12.2026: user dopytał, ciąg dalszy w 10 |
-| [10-omowienie-runda-3-proces-dane-kopie.md](10-omowienie-runda-3-proces-dane-kopie.md) | runda 3: środowiska i CI/CD; kilka dróg zgody na serwis; trzy koszyki danych ze spisem urządzeń; klucz do kopii; hub widoczny na żywo; jedna droga na model krok po kroku | ⏳ czeka na potwierdzenia usera |
+| [10-omowienie-runda-3-proces-dane-kopie.md](10-omowienie-runda-3-proces-dane-kopie.md) | runda 3: środowiska i CI/CD; kilka dróg zgody na serwis; trzy koszyki danych ze spisem urządzeń; klucz do kopii; hub widoczny na żywo; jedna droga na model krok po kroku | 15.12.2026: user odpowiedział, ciąg dalszy w 12 |
 | [11-pytania-prawne-dostep-serwisowy.md](11-pytania-prawne-dostep-serwisowy.md) | dziesięć pytań do prawnika z przepisami u źródła: RODO, dostęp do urządzenia użytkownika (PKE art. 399), Data Act, CRA, KK art. 267 | do rozmowy z prawnikiem |
+| [12-omowienie-runda-4-role-statystyka-klucz.md](12-omowienie-runda-4-role-statystyka-klucz.md) | runda 4: role i zakresy dostępu po naszej stronie; po co wyłącznik statystyki (PKE art. 400); klucz do kopii domyślnie u nas; budowa core jako nowy temat | ⏳ czeka na potwierdzenia usera |
 
 ### Research: model danych urządzeń (2026-10-27)
 

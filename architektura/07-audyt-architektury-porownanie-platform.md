@@ -26,8 +26,8 @@ Trzy rzeczy wyszły przy okazji:
 - 🔴 Nie rozmawialiśmy jeszcze o trzech tematach, które wynikają wprost z „mózgu w domu”: radio Thread,
   aktualizacje huba u klienta, kopie zapasowe. #do-sprawdzenia
 
-**Stan na 2026-12-12 po dwóch rundach odpowiedzi usera:** 8 decyzji zatwierdzonych, 3 czekają na potwierdzenie,
-2 w kolejce (sekcja 6). Omówienie: [08-omowienie-lacznosc-serwis-vpn.md](08-omowienie-lacznosc-serwis-vpn.md),
+**Stan na 2026-12-15 po czterech rundach odpowiedzi usera:** 10 decyzji zatwierdzonych, 1 czeka na potwierdzenie
+(punkt 7), 2 w kolejce (sekcja 6). Ostatnia runda: [12-omowienie-runda-4-role-statystyka-klucz.md](12-omowienie-runda-4-role-statystyka-klucz.md). Omówienie: [08-omowienie-lacznosc-serwis-vpn.md](08-omowienie-lacznosc-serwis-vpn.md),
 [09-omowienie-runda-2-serwis-vpn-identyfikatory.md](09-omowienie-runda-2-serwis-vpn-identyfikatory.md)
 i [10-omowienie-runda-3-proces-dane-kopie.md](10-omowienie-runda-3-proces-dane-kopie.md). Przepisy do pytań
 o serwis: [11-pytania-prawne-dostep-serwisowy.md](11-pytania-prawne-dostep-serwisowy.md).
@@ -147,13 +147,15 @@ jako Thread, a tryb łączony jest oznaczony jako eksperymentalny [DOK — CNX S
 
 ## 6. Decyzje do zatwierdzenia
 
-**Stan na 2026-12-12: 8 zatwierdzonych, 3 czekają na potwierdzenie (⏳), 2 w kolejce (💬)**, punkt 11 to praca,
-nie decyzja. Odpowiedzi usera: 30.11.2026 (pierwsza runda) i 12.12.2026 (druga runda).
+**Stan na 2026-12-15: 10 zatwierdzonych, 1 czeka na potwierdzenie (⏳), 2 w kolejce (💬)**, punkt 11 to praca,
+nie decyzja. Odpowiedzi usera: 30.11.2026, dwa razy 12.12.2026 i 15.12.2026.
 Planka, za zgodą usera z 12.12: karty punktów 3, 5, 6 i 9 są w „Ustalone”; dodane karty dla punktów 1, 2, 12
 i 13 oraz dwie nowe w „Do decyzji” (aktualizacje i kopie; proces wdrażania).
 Omówienie punktów 5, 6, 7, 8 i 10: [08](08-omowienie-lacznosc-serwis-vpn.md), po odpowiedziach z 12.12
 [09](09-omowienie-runda-2-serwis-vpn-identyfikatory.md), po drugiej turze pytań z 12.12
-[10](10-omowienie-runda-3-proces-dane-kopie.md).
+[10](10-omowienie-runda-3-proces-dane-kopie.md), po odpowiedziach z 15.12
+[12](12-omowienie-runda-4-role-statystyka-klucz.md). Planka 15.12: karty punktów 8 i 10 w „Ustalone”; nowe karty
+„Budowa core: schemat folderów i modułów” oraz „Kto u nas co widzi: role i zakresy dostępu do hubów”.
 
 **Dwie główne**
 
@@ -169,10 +171,11 @@ Omówienie punktów 5, 6, 7, 8 i 10: [08](08-omowienie-lacznosc-serwis-vpn.md), 
 4. 💬 Model danych własny, wzorowany na Matterze (urządzenie → część → funkcja). User: to następny etap
    i fundament systemu, trzeba go zdefiniować i zaakceptować. Kolejka 10 tematów jest w Plance.
    User 12.12: bierzemy jako następny temat; urządzenia Shelly i Sonoff już do niego przyszły.
+   User 15.12: zaraz po modelu chce omówić budowę `core` (foldery, moduły), przed założeniem repozytorium.
 5. ✅ #decyzja (2026-12-12) Telefon poza domem łączy się wprost z serwerem wiadomości (opcja A).
    User 30.11: zna REST i nie rozumiał opcji, wyjaśnienie w 08, sekcja 1. User 12.12: zatwierdzam, REST zostaje
-   do podstawowych rzeczy. ⏳ Czeka doprecyzowanie: REST do chmury tylko dla konta, wszystko o domu z huba
-   (09, sekcja 1). Pytanie usera „czy to bezpieczny i rozwojowy kierunek” i odpowiedź: 10, sekcja 2.
+   do podstawowych rzeczy. ✅ Doprecyzowanie zatwierdzone 2026-12-15: REST do chmury tylko dla konta, wszystko
+   o domu z huba, jednym formatem wiadomości na obu drogach (09, sekcja 1). Pytanie usera „czy to bezpieczny i rozwojowy kierunek” i odpowiedź: 10, sekcja 2.
    ⚠️ **[DEDUKCJA]** #pulapka Uprawnień każdej osoby musi pilnować hub także dla poleceń z zewnątrz,
    a każda osoba potrzebuje własnego kanału. Przy jednym wspólnym kanale stanu domownik z ograniczeniami
    zobaczyłby cały dom. To łączy tę kartę z kartami o uprawnieniach i o szyfrowaniu.
@@ -180,19 +183,23 @@ Omówienie punktów 5, 6, 7, 8 i 10: [08](08-omowienie-lacznosc-serwis-vpn.md), 
    Trzy środowiska w wersji usera: lokalne na localhost, DEV (przedprodukcyjne) na obecnym VPS, produkcja na
    osobnej maszynie przed pierwszym klientem. Fakty w 08, sekcja 2. ⏳ Czeka uzupełnienie: DEV i produkcja
    niczego nie dzielą (09, sekcja 2). User 12.12 chce CI/CD i zaplanowanego procesu wdrażania: 10, sekcja 1.
+   User 15.12: „mam jeszcze pytania” bez pytania w tekście; proces planujemy równolegle, jako lekcje;
+   repozytorium dla `core` po omówieniu budowy folderów (12, sekcje 4 i 5).
 7. ⏳ Serwis tym samym kanałem co sterowanie, tunel tylko na czas zgłoszenia i za zgodą klienta.
    User 30.11: tu wyjdzie najwięcej kwestii prawnych (08, sekcja 3). User 12.12: kopie i logi nie mogą czekać na
    zgłoszenie klienta. Nowa wersja zasady (co hub robi sam, a co technik): 09, sekcja 3. Po drugiej turze pytań
    doszły: kilka dróg zgody, trzy koszyki danych ze spisem urządzeń, klucz do kopii (10, sekcja 3) i przepisy
-   (11). Czeka na potwierdzenie.
-8. ⏳ Na teraz Tailscale, Headscale tylko do testów. User 30.11: skłania się do rezygnacji z Headscale na rzecz
+   (11). User 15.12: pomysł ról i zakresów po naszej stronie, pytanie o sens wyłącznika statystyki. Poprawiona
+   wersja zasady (o spis urządzeń i statystykę hub pyta raz; role i zakresy) czeka na potwierdzenie: 12.
+8. ✅ #decyzja (2026-12-15, user: „spoko”) Tailscale do naszych maszyn, Headscale user wyłącza. User 30.11: skłania się do rezygnacji z Headscale na rzecz
    firmy, która się w tym specjalizuje (08, sekcja 4). User 12.12: „a Tailscale to nie VPN?”. Poprawione zdanie
    czeka na potwierdzenie: Tailscale to nasz VPN do naszych maszyn, żaden hub klienta nie należy na stałe do
    żadnego VPN (09, sekcja 4). User: „takie ustalenia były od początku”; realnie zostaje pytanie o wyłączenie
-   Headscale (10, sekcja 4).
+   Headscale (10, sekcja 4). W przycisku zostało „mam jeszcze pytania”, w tekście „spoko”; przyjęte „spoko”.
 9. ✅ #decyzja Szyfrowanie treści telefon ↔ hub: nie w pierwszej wersji, ale format wiadomości ma na nie pozwalać.
    Wymaganie od usera: na hubach deweloperskich treść ma być widoczna, więc szyfrowanie da się tam wyłączyć.
-10. ⏳ To samo urządzenie z dwóch źródeł: dwa wpisy, łączenie tylko po potwierdzeniu, nie w prototypie.
+10. ✅ #decyzja (2026-12-15) To samo urządzenie z dwóch źródeł: jedna droga na model wymuszona w kreatorze
+    dodawania, dwa wpisy zostają dwoma wpisami, hub tylko pyta „ukryć ten wpis?”, nie w prototypie.
     User 30.11: nie rozumiał opisu (08, sekcja 5). User 12.12: czy nie da się wyciągnąć wspólnego numeru i jak
     robią to inni. Zestawienie i ta sama rekomendacja z zasadą „jedna droga na model” czekają na potwierdzenie:
     09, sekcja 5. Wyjaśnienie krok po kroku i porównanie z Aqarą: 10, sekcja 5.
@@ -208,6 +215,7 @@ Omówienie punktów 5, 6, 7, 8 i 10: [08](08-omowienie-lacznosc-serwis-vpn.md), 
     Homey (10 $ rok), Hubitat (25 $ rok) i Home Assistant (w abonamencie), więc to kandydat do płatnego pakietu.
     User nigdy tego nie robił i chce wyjaśnienia od podstaw, także bez decyzji.
     User 12.12: to nie jest must have, po modelu danych. Kierunek dla klucza do kopii: 10, sekcja 3.4.
+    User 15.12: „wolę, żebyśmy zawsze mieli klucz”; propozycja „domyślnie u nas, klient może wyłączyć”: 12, sekcja 3.
 
 ## 7. ✅ Poprawione w innej notatce (2026-12-12)
 

@@ -15,7 +15,9 @@ sekcja „Omówienie”, plik `/home/tomcze15/smarthome/reports/budowa-core.html
   (porty i adaptery)**, user sam ją tak nazwał.
 - **KOREKTA:** folder `/home/tomcze15/smarthome/core` to piaskownica z nauki, nie projekt. Kod projektu
   powstanie od zera (sekcja 1).
-- K3, K4 i K6 przeformułowane po pytaniach usera. ⏳ Nowe brzmienia i cztery pytania czekają (sekcja 9).
+- K3, K4 i K6 przeformułowane po pytaniach usera. ✅ 2026-12-16: user odpowiedział na rundę 2 (sekcja 9):
+  K3, K4, K6, Z1, P1a, D1 zatwierdzone, P1b odrzucone w części o komentarzach. Ciąg dalszy:
+  [15](15-budowa-core-stabilnosc-gwarancja.md) (stabilność) i [16](16-budowa-core-czesc-2-foldery-narzedzia.md) (część 2).
 - Trzy nowe rzeczy w koncepcji: **szyna zdarzeń** w środku, **nadzorca adapterów**, **kontrakt adaptera
   z samych danych** (żeby adapter dało się wynieść do osobnego procesu i żeby kiedyś mógł go napisać ktoś obcy).
 
@@ -86,7 +88,8 @@ Trzy poziomy ochrony:
 1. **Nadzorca adaptera** (w tym samym programie): łapie błąd, pilnuje limitu czasu, podnosi sam adapter,
    oznacza jego urządzenia jako niedostępne.
 2. **Strażnik programu:** Docker podnosi cały `core`; stan jest na dysku; Zigbee2MQTT i Mosquitto działają
-   dalej, bo są osobnymi programami.
+   dalej, bo są osobnymi programami. **KOREKTA 2026-12-16:** Docker podnosi program, który się zakończył;
+   zawieszony program musi najpierw zakończyć wątek-strażnik ([15](15-budowa-core-stabilnosc-gwarancja.md), sekcja 5).
 3. **Adapter w osobnym procesie:** później, gdy któryś będzie ciężki, kłopotliwy albo obcy.
 
 | Co się psuje | Nadzorca w tym samym programie | Osobny proces |
@@ -116,7 +119,9 @@ najczęstszy błąd w adapterach **[DOK]**).
 
 #pulapka Jeden program nie chroni przed pętlą zajmującą procesor i wyciekiem pamięci w adapterze: `core`
 stoi do restartu przez strażnika. Urządzenia i radio działają dalej, aplikacja przez chwilę nie odpowiada.
-Gdy adapter to pokaże, wynosimy go.
+Gdy adapter to pokaże, wynosimy go. **Doprecyzowane 2026-12-16** po uwadze usera („tak nie może być”):
+dotyczy tylko błędu w naszym kodzie, nie awarii urządzenia; szczegóły, próby i dodatkowe zabezpieczenia
+w [15](15-budowa-core-stabilnosc-gwarancja.md).
 
 **K4, nowe brzmienie:** jeden program na start; każdy adapter pod nadzorcą; całość pod strażnikiem; kontrakt
 adaptera z samych danych, więc adapter da się wynieść do osobnego procesu bez zmian w środku.
@@ -175,7 +180,8 @@ przed napisaniem metody sprawdzenie, czy już istnieje; testy jednostkowe wszyst
   potem pisz; testy jednostkowe dla całego środka.
 - Wyjątek 1: typy w `*.types.ts`, nie `*.types.d.ts`. `skipLibCheck` wyłącza sprawdzanie plików deklaracji
   **[DOK]**; błąd we własnych typach przeszedłby wtedy niezauważony **[DEDUKCJA]**.
-- Wyjątek 2: komentarze tylko przy kontrakcie adaptera i publicznym API (instrukcja dla twórcy z furtki).
+- ~~Wyjątek 2: komentarze tylko przy kontrakcie adaptera i publicznym API (instrukcja dla twórcy z furtki).~~
+  **Wycofany 2026-12-16:** user się nie zgodził („jeżeli jest komentarz, to znaczy, że kod nie jest czytelny”).
 - Wyjątek 3: importy od korzenia poza Next.js. **[DO SPRAWDZENIA]** w części 2.
 
 ## 8. Co dalej **[OPINIA]**
@@ -191,12 +197,13 @@ kontrakt adaptera.
 
 Druga droga: najpierw pełny model danych. Pełny obraz przed kodem, ale tygodnie bez działającego programu.
 
-## 9. ⏳ Decyzje czekające na usera (runda 2)
+## 9. Decyzje: odpowiedzi usera z 2026-12-16 (runda 2)
 
-- K3, K4, K6 w nowym brzmieniu (sekcje 3–5).
-- Z1. Szyna zdarzeń na wbudowanym mechanizmie Node; RxJS dopiero w module automatyzacji.
-- P1a. Trzy dopisane zasady. P1b. Trzy wyjątki od zwyczajów z SyncBite.
-- D1. Kolejność z sekcji 8 czy najpierw pełny model danych.
+- ✅ #decyzja (2026-12-16) K3, K4, K6 w nowym brzmieniu (sekcje 3–5): zatwierdzone.
+- ✅ #decyzja (2026-12-16) Z1. Szyna zdarzeń na wbudowanym mechanizmie Node; RxJS dopiero w module automatyzacji.
+- ✅ #decyzja (2026-12-16) P1a. Trzy dopisane zasady.
+- P1b. Trzy wyjątki od zwyczajów z SyncBite: **nie zgadzam się** (komentarze). Dalej w [15](15-budowa-core-stabilnosc-gwarancja.md), karta P1c.
+- ✅ #decyzja (2026-12-16) D1. Kolejność z sekcji 8: część 2, potem mały model i jedna lampa.
 
 ## 10. Czego nie sprawdziłem #do-sprawdzenia
 

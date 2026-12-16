@@ -20,7 +20,9 @@ plik `/home/tomcze15/smarthome/reports/budowa-core.html`.
 - Koncepcja to rozpisany na moduły rysunek „północ i południe”: **model domu w środku, adaptery urządzeń na
   południu, wejścia na północy**. Środek nie zna ani jednych, ani drugich.
 - ✅ 2026-12-16: user odpowiedział (sekcja 8). K1, K2 i K5 zatwierdzone; K3, K4 i K6 omówione
-  i przeformułowane w [14](14-budowa-core-omowienie-brama-stabilnosc-furtka.md).
+  i przeformułowane w [14](14-budowa-core-omowienie-brama-stabilnosc-furtka.md), a potem zatwierdzone
+  w rundzie 2 ([15](15-budowa-core-stabilnosc-gwarancja.md)). Część 2 (foldery i narzędzia) jest
+  w [16](16-budowa-core-czesc-2-foldery-narzedzia.md).
 - **KOREKTA 2026-12-16:** folder `/home/tomcze15/smarthome/core` to piaskownica z nauki, nie projekt
   (sekcja 3). Kod projektu powstanie od zera. Repozytorium nie powstało.
 

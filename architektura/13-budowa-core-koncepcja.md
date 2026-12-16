@@ -19,8 +19,10 @@ plik `/home/tomcze15/smarthome/reports/budowa-core.html`.
   jednym, dopiero gdy pojawi się konkretny problem. **[OPINIA]**, zgodna z przeczuciem usera.
 - Koncepcja to rozpisany na moduły rysunek „północ i południe”: **model domu w środku, adaptery urządzeń na
   południu, wejścia na północy**. Środek nie zna ani jednych, ani drugich.
-- ⏳ Sześć decyzji (K1–K6) i dwa pytania (P1–P2) czekają na odpowiedź usera. Lista w sekcji 8.
-- Kod `core` nie został zmieniony. Repozytorium nie powstało.
+- ✅ 2026-12-16: user odpowiedział (sekcja 8). K1, K2 i K5 zatwierdzone; K3, K4 i K6 omówione
+  i przeformułowane w [14](14-budowa-core-omowienie-brama-stabilnosc-furtka.md).
+- **KOREKTA 2026-12-16:** folder `/home/tomcze15/smarthome/core` to piaskownica z nauki, nie projekt
+  (sekcja 3). Kod projektu powstanie od zera. Repozytorium nie powstało.
 
 ## 1. Kolejność pracy
 
@@ -57,7 +59,12 @@ plik `/home/tomcze15/smarthome/reports/budowa-core.html`.
 | 14 · kopie i aktualizacje (w kolejce) | miejsce przewidziane, treść w temacie 14 | Usługi (później) |
 | [05](05-emulator-urzadzen.md) · emulator | emulator udaje Zigbee2MQTT, `core` nie widzi różnicy | Adaptery |
 
-## 3. Stan kodu na 2026-12-15
+## 3. Stan kodu na 2026-12-15 (KOREKTA 2026-12-16: to piaskownica, nie projekt)
+
+> **KOREKTA 2026-12-16.** User: „to co sprawdziłeś to jakaś piaskownica, coś testowałem i tyle, to nie jest
+> nawet nic związanego stricte z projektem, tylko jakby nauka”. Tabela i trzy uwagi niżej **nie opisują
+> projektu**. Zostają tylko jako lista kontrolna dla nowego kodu: Node z bieżącym wsparciem, Mosquitto
+> z hasłem i bez otwartego portu, adresy z ustawień. Szczegóły: [14](14-budowa-core-omowienie-brama-stabilnosc-furtka.md), sekcja 1.
 
 `/home/tomcze15/smarthome/core/src`: cztery pliki, 89 linii. Folder nie jest repozytorium git.
 
@@ -181,23 +188,25 @@ osobne usługi” ([HA jako backend](../home-assistant-jako-backend-naszego-prod
 | lekcje | wzorce: ogłaszanie zmian, ponawianie, kolejka poleceń do urządzenia, które nie odpowiada |
 | później | automatyzacje, most Matter, kopie i aktualizacje, szyfrowanie treści |
 
-## 8. ⏳ Decyzje czekające na usera
+## 8. Decyzje: odpowiedzi usera z 2026-12-16
 
-- K1. Kolejność pracy: koncepcja → foldery i narzędzia → repozytorium i lekcje; wzorce po jednym.
-- K2. Układ: model w środku, adaptery na południu, wejścia na północy; środek nie zna ani jednych, ani drugich.
-- K3. Jedna brama poleceń dla poleceń z domu, z chmury i z automatyzacji.
-- K4. `core` to jeden program z modułami; programy radia i Mosquitto osobnymi kontenerami.
-- K5. Mosquitto w hubie tylko do rozmowy z programem radia i urządzeniami.
-- K6. Adaptery jako foldery w naszym kodzie, jeden na drogę podłączenia; bez mechanizmu dodatków.
-- P1. Czy zwyczaje z SyncBite (typy i stałe w osobnych plikach, pełne nazwy, bez komentarzy, importy od
-  korzenia) przenosimy do `core`.
-- P2. Co zaraz po tej stronie: część 2, model danych czy pytania.
+| Punkt | Odpowiedź | Stan |
+|---|---|---|
+| K1. Kolejność pracy: koncepcja → foldery i narzędzia → repozytorium i lekcje; wzorce po jednym | zatwierdzam | ✅ #decyzja (2026-12-16) |
+| K2. Układ: model w środku, adaptery na południu, wejścia na północy | zatwierdzam; „to będzie heksagonalna architektura” | ✅ #decyzja (2026-12-16) |
+| K3. Jedna brama poleceń | chcę omówić (kolejki, MQTT, RxJS) | ⏳ nowe brzmienie w [14](14-budowa-core-omowienie-brama-stabilnosc-furtka.md), sekcja 3 |
+| K4. `core` to jeden program | chcę omówić (mikroserwisy, stabilność) | ⏳ nowe brzmienie w 14, sekcja 4 |
+| K5. Mosquitto w hubie tylko do rozmowy z programem radia i urządzeniami | zatwierdzam | ✅ #decyzja (2026-12-16) |
+| K6. Adaptery jako foldery, bez mechanizmu dodatków | chcę omówić (furtka dla twórców wtyczek) | ⏳ nowe brzmienie w 14, sekcja 5 |
+| P1. Zwyczaje z SyncBite | tak, ale omówmy wyjątki | ⏳ 14, sekcja 7 |
+| P2. Co zaraz po tej stronie | najpierw pytania do tej strony | ✅ odpowiedzi w 14; kolejność w 14, sekcja 8 |
 
 ## 9. Czego nie sprawdziłem #do-sprawdzenia
 
 - Shelly i Sonoff: przez Mosquitto w hubie czy bezpośrednio. W notatkach są oba warianty
   ([shelly/08](../shelly/08-plan-integracji-js.md), krok 4). Dla koncepcji bez znaczenia, różnica zamyka się
   w adapterze. Do rozstrzygnięcia przy modelu danych i liście modeli, które przyszły do usera.
+  Doprecyzowanie 16.12: chodzi o lokalny język urządzenia Wi-Fi w naszym adapterze, nie o wybór klienta.
 - Jak dzielą procesy openHAB i Homey.
 - Granice modułów to pierwsze przybliżenie; po dwóch albo trzech adapterach coś pewnie przesuniemy. **[OPINIA]**
 

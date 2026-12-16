@@ -32,7 +32,7 @@ Trzy rzeczy wyszły przy okazji:
 i [10-omowienie-runda-3-proces-dane-kopie.md](10-omowienie-runda-3-proces-dane-kopie.md). Przepisy do pytań
 o serwis: [11-pytania-prawne-dostep-serwisowy.md](11-pytania-prawne-dostep-serwisowy.md).
 Kolejność wybrana przez usera 15.12: **najpierw budowa `core`**
-([13-budowa-core-koncepcja.md](13-budowa-core-koncepcja.md)), potem model danych (punkt 4).
+([13](13-budowa-core-koncepcja.md), omówienie z 16.12 w [14](14-budowa-core-omowienie-brama-stabilnosc-furtka.md)), potem model danych (punkt 4).
 
 ## 1. Nasz układ w skrócie
 

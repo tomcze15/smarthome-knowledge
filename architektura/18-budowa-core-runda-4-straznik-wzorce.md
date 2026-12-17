@@ -5,8 +5,9 @@ Spisane 2026-12-17. Źródło: odpowiedzi usera z 17.12.2026 na karty rundy 4 z 
 Tym razem bez własnych prób: user je skrytykował (sekcja 2).
 Legenda: [KONWENCJA-NOTATEK.md](../KONWENCJA-NOTATEK.md). Spis: [README.md](README.md).
 
-Strona <https://claude.ai/artifact/51mrgzjYE6zqC1F8kBrn3f> **nie była zmieniana**: user poprosił, żeby najpierw
-omówić strażnika w rozmowie.
+Strona <https://claude.ai/artifact/51mrgzjYE6zqC1F8kBrn3f>: user poprosił, żeby najpierw omówić strażnika
+w rozmowie. Po uzgodnieniu zaktualizowana jednym ruchem (wersja 6): tabela „Runda 4”, zapis uzgodnienia
+w części „Strażnik”, kart do kliknięcia już nie ma.
 
 ---
 
@@ -15,7 +16,9 @@ omówić strażnika w rozmowie.
 - ✅ #decyzja (2026-12-17) **K4c, S1, F2, N4a, N4b zatwierdzone.** Każdy adapter w osobnym procesie pod
   nadzorcą; osiem prób jako testy odporności w projekcie; jedno repozytorium; Zod tylko w drzwiach;
   TypeScript 6.0.
-- ⏳ **S2 (strażnik): „chcę omówić”, w rozmowie, bez rozbudowy strony.** Propozycja w sekcji 4.
+- ✅ #decyzja (2026-12-17) **S2 (strażnik) uzgodniony w rozmowie** (sekcja 4). User: „liczby możesz na razie
+  wziąć z Kubernetesa, czemu nie, przecież to na stałe nie jest, potem zmienimy co najwyżej”.
+- **Budowa `core` jest uzgodniona w całości.** Nowa zasada pracy usera w sekcji 7; pytanie o Buildroot w sekcji 8.
 - User o moich próbach z 17.12: wykonane bez uprzedzenia, wynik podany jako tabela punktów, „nic dla mnie
   z tego nie wynika”, „testy pisane na kolanie”. Zasada na przyszłość w sekcji 2.
 - User pyta, jak robią to inni („nie wymyślamy koła na nowo”) i chce limitów „pewnych, sprawdzonych,
@@ -28,7 +31,7 @@ omówić strażnika w rozmowie.
 |---|---|---|
 | K4c każdy adapter w osobnym procesie, jeden kontener, jedno wdrożenie | zatwierdzam: osobne procesy | ✅ #decyzja (2026-12-17); zastępuje „jeden program” z K4 |
 | S1 wymaganie + osiem prób jako testy odporności | zatwierdzam | ✅ #decyzja (2026-12-17) |
-| S2 strażnik z dwoma progami, kwarantanna | chcę omówić | ⏳ sekcja 4 |
+| S2 strażnik z dwoma progami, kwarantanna | chcę omówić; po rozmowie zgoda | ✅ #decyzja (2026-12-17), brzmienie z sekcji 4 |
 | F2 jedno repozytorium, testy dla zmienionego folderu | zatwierdzam | ✅ #decyzja (2026-12-17) |
 | N4a Zod tylko w drzwiach | zatwierdzam | ✅ #decyzja (2026-12-17) |
 | N4b TypeScript 6.0 do czasu wsparcia wersji 7 w ESLint | zatwierdzam („dobrze, to 6 zostaje”) | ✅ #decyzja (2026-12-17) |
@@ -70,7 +73,7 @@ omówić strażnika w rozmowie.
 
 Limit czasu i bezpiecznik (circuit breaker) są w notatce [15](15-budowa-core-stabilnosc-gwarancja.md).
 
-## 4. ⏳ Proponowany schemat strażnika (S2) **[OPINIA]**
+## 4. ✅ Schemat strażnika (S2), uzgodniony 2026-12-17
 
 Trzy mechanizmy, dwa szybkie i jeden powolny:
 
@@ -111,6 +114,37 @@ Trzy mechanizmy, dwa szybkie i jeden powolny:
 - ⏳ Gdzie działa CI/CD (GitHub, własna maszyna, coś innego). Zasada „testy tylko dla zmienionego folderu”
   nie zależy od miejsca. Do ustalenia przed pierwszym automatycznym uruchomieniem testów.
 
+## 7. Zasada pracy od 2026-12-17: „projekt, który chcę znać każdy kąt”
+
+Słowa usera: „Zanim cokolwiek zaczniesz robić… to projekt, który chcę znać każdy kąt, więc robisz tak: opisujesz
+wszystko krok po kroku. Np. tworzyć plik docker-compose, okej, i wpisujesz tam wszystkie dane i omawiamy go,
+zanim przejdziesz dalej; muszę go zrozumieć: co, po co i dlaczego”.
+
+- Jeden krok = jeden plik albo jedna decyzja.
+- Przed krokiem: co powstaje i po co. Potem cała treść pliku i wyjaśnienie linia po linii.
+- Następny krok dopiero, gdy poprzedni jest dla usera jasny.
+- Kto tworzy plik: user sam albo ja po jego „wpisz to” (tryb nauczyciela z 13.09.2026 zostaje) **[DEDUKCJA]**.
+- Proponowana kolejność kroków jest w Plance (karta „Budowa core”); w rozmowie zawsze tylko bieżący krok.
+
+## 8. ⏳ Pytanie usera: system huba na Buildroot (otwarte, niepilne)
+
+User 17.12: „czy Buildroot to trudne wyzwanie? bo myślałem, żeby na nim oprzeć system”.
+
+- **[FAKT]** Buildroot to narzędzie, które na komputerze programisty buduje cały system Linux dla urządzenia:
+  kompilator, jądro, program startowy i system plików. To nie dystrybucja.
+- **[FAKT]** Nie daje menedżera pakietów na urządzeniu (rozdział 11.7 podręcznika); zmiana = nowy obraz.
+  Wydania co 3 miesiące.
+- **[FAKT]** Są gotowe konfiguracje dla Raspberry Pi 5 i CM5; jest pakiet `docker-engine`.
+- **[FAKT]** Home Assistant OS jest zbudowany na Buildroot: jeden obraz na płytkę, system plików tylko do
+  odczytu, Docker, aktualizacje RAUC z dwoma slotami (A/B), osobna partycja na dane. Ich README radzi osobom
+  bez doświadczenia z systemami wbudowanymi najpierw się doszkolić.
+- **[OPINIA]** Pierwszy obraz dla Raspberry Pi 5 to nie jest trudne. System dla produktu (aktualizacje
+  z powrotem do poprzedniej wersji, łatki bezpieczeństwa, sterowniki radia) to osobna specjalizacja i stała praca.
+- **[OPINIA]** Kierunek jest dobry i zawodowy, ale nie teraz: nasz kod działa w Dockerze i nie zależy od
+  systemu pod spodem. Decyzja należy do tematu 14 (aktualizacje i kopie). Warunek, żeby jej nie zamknąć:
+  wszystko w kontenerach, cały stan w jednym katalogu danych.
+- #do-sprawdzenia przy temacie 14: porównanie z Yocto i z gotowymi systemami pod kontenery; płytka docelowa.
+
 ---
 
 ## Źródła
@@ -129,3 +163,8 @@ Wszystkie czytane 2026-12-17.
 - [VS Code: Extension Host](https://code.visualstudio.com/api/advanced-topics/extension-host)
 - [Azure Architecture Center: Bulkhead pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead)
 - [Nielsen Norman Group: Response Times, The 3 Important Limits](https://www.nngroup.com/articles/response-times-3-important-limits/)
+- Buildroot: [podręcznik](https://buildroot.org/downloads/manual/manual.html) ·
+  [lista konfiguracji płytek](https://github.com/buildroot/buildroot/tree/master/configs) ·
+  [pakiet docker-engine](https://github.com/buildroot/buildroot/tree/master/package/docker-engine)
+- Home Assistant OS: [README](https://github.com/home-assistant/operating-system) ·
+  [dokumentacja dla programistów](https://developers.home-assistant.io/docs/operating-system/)

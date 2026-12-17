@@ -28,7 +28,7 @@ Lista kroków: zadania na karcie „Budowa core” w Plance.
   nie ma ustawionego zapamiętywania haseł, więc dla smart15 też adres SSH **[DEDUKCJA]**.
   #do-sprawdzenia: czy repozytorium na GitHubie jest prywatne (stąd tego nie widać).
 
-## Krok 2 ⏳ (propozycja z 2026-12-17): `compose.yaml`, kontener roboczy z Node 26
+## Krok 2 ✅ (2026-12-17, 23:59): `compose.yaml`, kontener roboczy z Node 26
 
 Plik `/home/tomcze15/smarthome/smart15/compose.yaml`:
 
@@ -68,6 +68,48 @@ services:
   user tworzy przed startem.
 - Komputer usera: Docker 28.1.1, Compose v5.5.1, bieżący kontekst `desktop-linux` (ten sam co SyncBite);
   jest też kontekst `default`.
+
+### Wynik kroku 2 (sprawdzone 2026-12-18)
+
+User sam utworzył folder `hub/core` i plik `compose.yaml` (treść zgodna z propozycją co do znaku) i uruchomił
+kontener.
+
+- **[FAKT]** `docker exec smart15-core-1 node --version` wypisało `v26.15.1`.
+- **[FAKT]** W kontenerze: Debian GNU/Linux 13 (trixie), katalog roboczy `/app`, podpięty folder
+  `/home/tomcze15/smarthome/smart15/hub/core`, `init` włączony, polecenie `sleep infinity`.
+- **[FAKT]** Kontener działa jako `root` (uid 0), bo linii `user:` nie ma. Folder `/app` widać w kontenerze
+  jako własność `root`, na dysku należy do usera (uid 1000).
+  #do-sprawdzenia: do kogo na dysku należy plik utworzony z kontenera. Wyjdzie w kroku 4 (pierwszy plik
+  tworzony przez npm). W SyncBite na tym samym Docker Desktop takie pliki należą do usera.
+- Docker utworzył sieć `smart15_default`. Nazwa projektu Compose to nazwa folderu, stąd `smart15-core-1`.
+
+## Krok 3 ⏳ (propozycja z 2026-12-18): `.gitignore`, pierwszy commit, GitHub
+
+Stan przed krokiem: gałąź `main`, zero commitów, brak `origin`, nieśledzone `.idea/` i `compose.yaml`.
+Folder `hub/core` jest pusty, więc git go nie widzi (git zapisuje pliki, nie puste foldery).
+
+Plik `/home/tomcze15/smarthome/smart15/.gitignore`:
+
+```
+.idea/
+```
+
+- **[FAKT z komputera usera]** Folder `.idea/` tworzy edytor JetBrains. Ma w środku własny `.gitignore`
+  (pomija m.in. `workspace.xml` i `shelf/`), czyli JetBrains zakłada, że resztę (`modules.xml`, `smart15.iml`,
+  `vcs.xml`) można trzymać w repozytorium.
+- **[OPINIA]** Pomijamy cały folder: to ustawienia edytora, nie część produktu, a edytor odtwarza je sam.
+  **[FAKT z komputera usera]** Tak samo jest w `geo-location-app` i w SyncBite (linia `.idea/`).
+- **[FAKT z komputera usera]** W SyncBite linia `.idea/` jest w `.gitignore`, a mimo to 5 plików z `.idea/`
+  jest w repozytorium. `.gitignore` działa tylko na pliki jeszcze nieśledzone. Wniosek: plik `.gitignore`
+  ma powstać przed pierwszym `git add`.
+- Globalny plik usera `~/.config/git/ignore` ma jedną linię (`**/.claude/settings.local.json`), `.idea` tam nie ma.
+- Tylko jedna linia, bo nic innego jeszcze nie powstało. `node_modules/` dojdzie w kroku 4, razem z pierwszym
+  `npm install` (zasada: nic na zapas).
+- Adres zdalny: `git@github.com:tomcze15/smart15.git`. **[FAKT z komputera usera]** oba pozostałe repozytoria
+  usera (`syncbite`, `smarthome-knowledge`) mają adres SSH, w `~/.ssh/config` jest wpis `Host github.com`,
+  a zapamiętywanie haseł dla HTTPS nie jest ustawione.
+- `git branch -M main` z podpowiedzi GitHuba jest zbędne: gałąź już nazywa się `main`.
+- #do-sprawdzenia: czy repozytorium na GitHubie istnieje i jest prywatne. Stąd tego nie widać, sprawdza user.
 
 ---
 

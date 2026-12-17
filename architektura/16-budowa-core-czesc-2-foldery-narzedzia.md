@@ -13,8 +13,8 @@ plik `/home/tomcze15/smarthome/reports/budowa-core.html`.
 
 ## 🎯 Wniosek
 
-- Propozycja folderów, repozytorium i narzędzi jest gotowa; ⏳ **nic z niej nie jest jeszcze zatwierdzone**
-  (karty F1, F2, N1–N4, L1 w sekcji 7).
+- ✅ #decyzja (2026-12-17) **F1, N1, N2, N3 zatwierdzone; L1: lampa na Zigbee.** F2 i N4 user chce omówić,
+  ciąg dalszy w [17](17-budowa-core-runda-3-izolacja-procesy.md) (sekcja 7).
 - Trzy pułapki znalezione przy sprawdzaniu, wszystkie w sekcji 4: TypeScript 7 jako „latest” na npm,
   `rewriteRelativeImportExtensions` przy importach od korzenia, `n/no-sync` bez informacji o typach.
 - W folderze projektu nie powstał żaden plik. Repozytorium nadal nie istnieje.
@@ -118,7 +118,10 @@ Ustawienia `tsconfig.json`, które przeszły próbę: `noEmit`, `target: esnext`
 - Drugie urządzenie: Shelly **[OPINIA]**. Drugi, inny protokół sprawdzi kontrakt adaptera, a test odporności
   dostanie prawdziwy adapter. Potrzebna lista modeli Shelly i Sonoff (nadal niepodana).
 
-## 7. ⏳ Decyzje czekające na usera (runda 3, część 2)
+## 7. Decyzje: odpowiedzi usera z 2026-12-17 (runda 3, część 2)
+
+✅ #decyzja (2026-12-17) F1, N1, N2, N3: zatwierdzam. L1: tak, Zigbee (lampa z piaskownicy). F2 i N4: chcę
+omówić, ciąg dalszy w [17](17-budowa-core-runda-3-izolacja-procesy.md). Brzmienia kart, na które user odpowiadał:
 
 - **F1.** Foldery jak w sekcji 1; adapter importuje tylko `contract`.
 - **F2.** Jedno repozytorium na cały projekt: `hub` (w nim `core` i `deploy`), `protocol`, `app`, `cloud`.

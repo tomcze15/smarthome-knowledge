@@ -22,7 +22,8 @@ plik `/home/tomcze15/smarthome/reports/budowa-core.html`.
   rzadki przypadek; dochodzą **bezpiecznik, wątek-strażnik i kwarantanna**.
 - **KOREKTA do notatki 14 i rysunku:** Docker nie podnosi programu, który „nie odpowiada”. Podnosi program,
   który się zakończył (sekcja 5).
-- ⏳ Czekają karty S1, S2 i P1c (sekcja 8).
+- ✅ 2026-12-17: user odpowiedział (sekcja 8). P1c zatwierdzone; S1 i S2 „chcę omówić” z pytaniem o mocniejszą
+  izolację. Po próbach rekomendacja zmieniona na osobne procesy: [17](17-budowa-core-runda-3-izolacja-procesy.md).
 
 ## 1. Odpowiedzi usera z 16.12.2026 (runda 2)
 
@@ -151,7 +152,10 @@ PM2 nie dokładamy.
 Czego nadal nie ma: zero sekund przerwy przy błędzie w naszym kodzie (dałby to tylko osobny proces na adapter,
 a błąd w samym środku i tak zatrzyma całość); awaria huba i brak prądu to osobny temat.
 
-## 8. ⏳ Decyzje czekające na usera (runda 3, część o stabilności i zwyczajach)
+## 8. Decyzje: odpowiedzi usera z 2026-12-17 (runda 3, część o stabilności i zwyczajach)
+
+S1: chcę omówić. S2: chcę omówić. ✅ #decyzja (2026-12-17) P1c: zatwierdzam. Ciąg dalszy S1 i S2 w
+[17](17-budowa-core-runda-3-izolacja-procesy.md). Brzmienia kart, na które user odpowiadał:
 
 - **S1.** Awaria jednego adaptera nie może opóźnić polecenia do innego urządzenia; pilnuje tego test
   odporności przy każdej zmianie kodu.

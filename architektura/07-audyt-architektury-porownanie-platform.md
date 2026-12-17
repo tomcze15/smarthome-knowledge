@@ -33,7 +33,8 @@ i [10-omowienie-runda-3-proces-dane-kopie.md](10-omowienie-runda-3-proces-dane-k
 o serwis: [11-pytania-prawne-dostep-serwisowy.md](11-pytania-prawne-dostep-serwisowy.md).
 Kolejność wybrana przez usera 15.12: **najpierw budowa `core`**
 ([13](13-budowa-core-koncepcja.md), omówienie z 16.12 w [14](14-budowa-core-omowienie-brama-stabilnosc-furtka.md),
-stabilność w [15](15-budowa-core-stabilnosc-gwarancja.md), foldery i narzędzia w [16](16-budowa-core-czesc-2-foldery-narzedzia.md)), potem model danych (punkt 4).
+stabilność w [15](15-budowa-core-stabilnosc-gwarancja.md), foldery i narzędzia w [16](16-budowa-core-czesc-2-foldery-narzedzia.md),
+runda 3 i izolacja adapterów w osobnych procesach w [17](17-budowa-core-runda-3-izolacja-procesy.md)), potem model danych (punkt 4).
 
 ## 1. Nasz układ w skrócie
 

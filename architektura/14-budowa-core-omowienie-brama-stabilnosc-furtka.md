@@ -18,6 +18,8 @@ sekcja „Omówienie”, plik `/home/tomcze15/smarthome/reports/budowa-core.html
 - K3, K4 i K6 przeformułowane po pytaniach usera. ✅ 2026-12-16: user odpowiedział na rundę 2 (sekcja 9):
   K3, K4, K6, Z1, P1a, D1 zatwierdzone, P1b odrzucone w części o komentarzach. Ciąg dalszy:
   [15](15-budowa-core-stabilnosc-gwarancja.md) (stabilność) i [16](16-budowa-core-czesc-2-foldery-narzedzia.md) (część 2).
+- **KOREKTA 2026-12-17:** ocena „osobny proces na adapter to koszt bez zysku” (sekcja 4) wycofana po pomiarze
+  i ośmiu próbach; proponowane nowe brzmienie K4 z osobnymi procesami jest w [17](17-budowa-core-runda-3-izolacja-procesy.md).
 - Trzy nowe rzeczy w koncepcji: **szyna zdarzeń** w środku, **nadzorca adapterów**, **kontrakt adaptera
   z samych danych** (żeby adapter dało się wynieść do osobnego procesu i żeby kiedyś mógł go napisać ktoś obcy).
 

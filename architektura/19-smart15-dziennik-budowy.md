@@ -49,12 +49,21 @@ services:
 | `26.15.1` | **[FAKT]** Node 26 jest LTS od 2026-10-28, wsparcie do 2029-04-30; najnowsza 26.15.1 (2026-12-17). **[OPINIA]** Dokładna wersja, żeby Node zmieniał się tylko po zmianie tej linii. |
 | `trixie` | **[FAKT]** Debian 13, obecne wydanie stabilne. |
 | `slim` | **[FAKT]** Obraz skompresowany 90 MB, pełny 452 MB (amd64) i 441 MB (arm64), Alpine 63 i 68 MB. Zespół obrazów Node poleca obraz pełny, o ile nie ma ograniczeń miejsca. **[OPINIA]** Hub ma mało miejsca, a nasze zależności nie wymagają kompilacji. |
-| nie Alpine | **[FAKT]** Alpine używa musl zamiast glibc. Node: Linux z glibc na x64 i arm64 to Tier 1, musl na x64 to Tier 2. |
+| Debian, nie Alpine | **[FAKT]** Oficjalny obraz Node ma tylko dwie rodziny: Debian (wydania 11, 12, 13; pełny i `slim`) oraz Alpine. Alpine używa musl zamiast glibc. Node: Linux z glibc na x64 i arm64 to Tier 1, musl na x64 to Tier 2. |
+| wydanie `trixie` | **[FAKT]** Debian 13 to obecne wydanie stabilne, 12 (bookworm) to poprzednie. `26.15.1-slim` i `26.15.1-trixie-slim` to ten sam obraz (te same sumy), czyli trixie jest domyślnym wyborem zespołu obrazu Node. **[OPINIA]** Nazwa wydania wpisana jawnie, żeby było widać, na czym stoimy. |
 | `init: true` | **[FAKT]** Zalecenie docker-node: Node nie jest pisany jako pierwszy proces w kontenerze i nie reaguje wtedy poprawnie na sygnały. Docker czeka domyślnie 10 s, zanim zakończy kontener na siłę. |
 | `working_dir`, `volumes` | Folder `hub/core` z repozytorium widoczny w kontenerze jako `/app`. |
 | `command: sleep infinity` | Kontener tylko żyje, komendy uruchamiamy przez `docker exec`. Do zamiany na uruchomienie programu. |
 | brak `user: node` | **[FAKT]** docker-node zaleca użytkownika `node` (to będzie w obrazie na huba). **[FAKT z komputera usera]** SyncBite działa na Docker Desktop bez `user:`, a pliki utworzone w jego kontenerze należą na dysku do usera (uid 1000). #do-sprawdzenia: zachowanie Docker Desktop z `user: node`. |
 
+- **KOREKTA 2026-12-17.** W rozmowie uzasadniłem wybór procesorem arm64 „jak w Raspberry Pi 5”. User: „docelowo
+  będzie to działać na ASUS NUC 14 i co teraz?”. Hub docelowy to **ASUS NUC 14 Essential** (zapisane wcześniej
+  w `../mini-pc-z-alibaby-sprzedaz-pod-wlasna-marka.md` i w notatce 07), czyli x86-64; Raspberry Pi 5 to tylko
+  prototyp. W pliku nic się nie zmienia: **[FAKT]** ten sam znacznik obrazu ma wersję amd64 i arm64 (po 90 MB),
+  Docker wybiera sam; Tier 1 obejmuje oba procesory. Komputer usera i NUC mają tę samą architekturę.
+- Pytanie usera „dlaczego Debian”: to podstawa obrazu (biblioteki pod Node w kontenerze), nie system huba.
+  System instalowany na NUC-u to osobna, otwarta decyzja (notatka 18, sekcja 8). #do-sprawdzenia: obrazy
+  Node innych dostawców niż oficjalny nie były porównywane.
 - **[FAKT]** Gdy folder po lewej stronie `volumes` nie istnieje, Docker tworzy go sam. Dlatego `hub/core`
   user tworzy przed startem.
 - Komputer usera: Docker 28.1.1, Compose v5.5.1, bieżący kontekst `desktop-linux` (ten sam co SyncBite);

@@ -138,16 +138,19 @@ User 17.12: „czy Buildroot to trudne wyzwanie? bo myślałem, żeby na nim opr
   kompilator, jądro, program startowy i system plików. To nie dystrybucja.
 - **[FAKT]** Nie daje menedżera pakietów na urządzeniu (rozdział 11.7 podręcznika); zmiana = nowy obraz.
   Wydania co 3 miesiące.
-- **[FAKT]** Są gotowe konfiguracje dla Raspberry Pi 5 i CM5; jest pakiet `docker-engine`.
+- **[FAKT]** Są gotowe konfiguracje dla zwykłych komputerów x86-64 (`pc_x86_64_efi_defconfig`), czyli dla
+  klasy sprzętu docelowego huba (ASUS NUC 14 Essential), oraz dla Raspberry Pi 5 (prototyp); jest pakiet
+  `docker-engine`.
 - **[FAKT]** Home Assistant OS jest zbudowany na Buildroot: jeden obraz na płytkę, system plików tylko do
   odczytu, Docker, aktualizacje RAUC z dwoma slotami (A/B), osobna partycja na dane. Ich README radzi osobom
   bez doświadczenia z systemami wbudowanymi najpierw się doszkolić.
-- **[OPINIA]** Pierwszy obraz dla Raspberry Pi 5 to nie jest trudne. System dla produktu (aktualizacje
+- **[OPINIA]** Pierwszy uruchamiający się obraz to nie jest trudne. System dla produktu (aktualizacje
   z powrotem do poprzedniej wersji, łatki bezpieczeństwa, sterowniki radia) to osobna specjalizacja i stała praca.
 - **[OPINIA]** Kierunek jest dobry i zawodowy, ale nie teraz: nasz kod działa w Dockerze i nie zależy od
   systemu pod spodem. Decyzja należy do tematu 14 (aktualizacje i kopie). Warunek, żeby jej nie zamknąć:
   wszystko w kontenerach, cały stan w jednym katalogu danych.
-- #do-sprawdzenia przy temacie 14: porównanie z Yocto i z gotowymi systemami pod kontenery; płytka docelowa.
+- #do-sprawdzenia przy temacie 14: porównanie z Yocto i z gotowymi systemami pod kontenery; sterowniki
+  konkretnego modelu NUC-a.
 
 ---
 

@@ -85,7 +85,7 @@ kontener.
   tworzony przez npm). W SyncBite na tym samym Docker Desktop takie pliki należą do usera.
 - Docker utworzył sieć `smart15_default`. Nazwa projektu Compose to nazwa folderu, stąd `smart15-core-1`.
 
-## Krok 3 ⏳ (propozycja z 2026-12-18): `.gitignore`, pierwszy commit, GitHub
+## Krok 3 ✅ (2026-12-18): `.gitignore`, pierwszy commit, GitHub
 
 Stan przed krokiem: gałąź `main`, zero commitów, brak `origin`, nieśledzone `.idea/` i `compose.yaml`.
 Folder `hub/core` jest pusty, więc git go nie widzi (git zapisuje pliki, nie puste foldery).
@@ -113,6 +113,49 @@ Plik `/home/tomcze15/smarthome/smart15/.gitignore`:
 - `git branch -M main` z podpowiedzi GitHuba jest zbędne: gałąź już nazywa się `main`.
 - #do-sprawdzenia: czy repozytorium na GitHubie istnieje i jest prywatne. Stąd tego nie widać, sprawdza user.
 
+### Wynik kroku 3 (sprawdzone 2026-12-18)
+
+- **[FAKT]** Commit `178accb chore: add Node 26 dev container` (`.gitignore` i `compose.yaml`), gałąź `main`
+  śledzi `origin/main`, adres `git@github.com:tomcze15/smart15.git`.
+- User potwierdził: repozytorium na GitHubie jest prywatne (stąd tego nie widać).
+- Pytanie usera „czemu `chore:`, co to znaczy?”. Odpowiedź: przedrostek z konwencji Conventional Commits,
+  tej samej, której user używa w SyncBite (w ostatnich 300 commitach 122 × `feat`, 84 × `fix`, 53 × `docs`,
+  20 × `refactor`, 5 × `chore`). **[FAKT]** Specyfikacja definiuje tylko `feat` i `fix`, resztę dopuszcza;
+  `chore` w liście typów: zmiany, które nie ruszają kodu ani testów. User wykonał commit z przedrostkiem,
+  więc konwencja zostaje **[DEDUKCJA]**.
+
+## Krok 4 ⏳ (propozycja z 2026-12-18): `hub/core/package.json`
+
+Plik `/home/tomcze15/smarthome/smart15/hub/core/package.json`:
+
+```json
+{
+  "name": "hub-core",
+  "private": true,
+  "type": "module"
+}
+```
+
+| Linia | Dlaczego |
+|---|---|
+| `"name": "hub-core"` | **[FAKT]** npm: gdy paczki nie publikujemy, `name` i `version` są opcjonalne. **[OPINIA]** Nazwa zostaje, bo npm wpisuje ją do pliku blokady i pokazuje w komunikatach. Bez „smart15”, bo to nazwa robocza i ma stać w jak najmniejszej liczbie miejsc (zasada P1a). |
+| brak `version` | **[OPINIA]** Opcjonalne, a wersję programu huba ustalimy przy aktualizacjach (temat 14). |
+| `"private": true` | **[FAKT]** npm odmawia wtedy publikacji paczki. |
+| `"type": "module"` | **[FAKT]** Node 26: pliki `.ts` mają system modułów ustalany tak samo jak `.js`; żeby używać `import` i `export`, dokumentacja każe dodać `"type": "module"` do najbliższego `package.json`. Bez tego pola Node zgaduje z treści pliku i sam opisuje to jako koszt wydajności. |
+| brak `engines` | **[OPINIA]** Wersję Node trzyma już znacznik obrazu w `compose.yaml`; drugi zapis tej samej liczby to duplikat. |
+| brak `scripts`, zależności, `imports` | Nic na zapas: TypeScript dojdzie w kroku 5, `#/` w kroku 6. |
+
+- **[FAKT]** W Node 26 uruchamianie TypeScript przez usuwanie typów jest stabilne i włączone domyślnie
+  (stabilne od 25.2.0 i 24.12.0). Node nie czyta `tsconfig.json`. Rozszerzenia plików w importach są
+  obowiązkowe (`import './plik.ts'`). Pliki `.tsx` nie są obsługiwane.
+- **[FAKT z kontenera]** npm w kontenerze: 11.21.3. Menedżer paczek to npm: jest w obrazie, user go zna.
+- Plik piszemy ręcznie, bez `npm init`. **[FAKT]** `npm init` zadaje pytania i sam zgaduje wartości pól;
+  **[OPINIA]** wyszłyby pola, których nie omawialiśmy.
+- **KOREKTA 2026-12-18.** Pisałem, że w kroku 4 będzie pierwszy `npm install` i wtedy dopiszemy
+  `node_modules/` do `.gitignore` oraz zobaczymy, do kogo należą pliki tworzone z kontenera. W kroku 4 nie ma
+  jeszcze żadnej zależności, więc obie rzeczy przechodzą do kroku 5 (TypeScript).
+- Sprawdzenie po utworzeniu: `docker exec smart15-core-1 npm pkg get name private type`.
+
 ---
 
 ## Źródła
@@ -129,3 +172,12 @@ Czytane 2026-12-17.
 - docker-node: [README, warianty obrazu](https://github.com/nodejs/docker-node/blob/main/README.md) ·
   [Best Practices](https://github.com/nodejs/docker-node/blob/main/docs/BestPractices.md)
 - [Debian: wydania](https://www.debian.org/releases/)
+
+Czytane 2026-12-18.
+
+- [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) ·
+  [conventional-commit-types](https://github.com/commitizen/conventional-commit-types/blob/master/index.json)
+- Node.js 26: [Modules: Packages, pole type](https://nodejs.org/docs/latest-v26.x/api/packages.html) ·
+  [Modules: TypeScript](https://nodejs.org/docs/latest-v26.x/api/typescript.html)
+- npm 11: [package.json](https://docs.npmjs.com/cli/v11/configuring-npm/package-json) ·
+  [npm init](https://docs.npmjs.com/cli/v11/commands/npm-init)

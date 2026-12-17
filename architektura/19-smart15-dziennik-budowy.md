@@ -18,6 +18,9 @@ Lista kroków: zadania na karcie „Budowa core” w Plance.
   środowisko a wydzielone specjalne to dwie różne kwestie”. Node na komputerze usera (24.6.0) nie jest
   projektowi potrzebny i zostaje bez zmian.
 - Rzeczy, które user zna (git, npm), opisywać krótko. Po kroku 1: „z tym gitem to przesadziłeś”.
+- ✅ #decyzja (2026-12-18) **Podstawy i ustawienia narzędzi robię sam.** User: „takie podstawy,
+  konfiguracja Prettiera, ESLinta itp. — zrób sam, przygotuj całe środowisko”. **[OPINIA]** Moje odczytanie:
+  narzędzia i ich ustawienia robię i melduję krótko; kod produktu (model, adaptery, środek) dalej krok po kroku.
 - ✅ #decyzja (2026-12-18) **Opisy commitów w smart15 tylko po angielsku.** User, po propozycji opisu
   po polsku: „tylko po angielsku commitujemy!”.
 
@@ -124,7 +127,7 @@ Plik `/home/tomcze15/smarthome/smart15/.gitignore`:
   `chore` w liście typów: zmiany, które nie ruszają kodu ani testów. User wykonał commit z przedrostkiem,
   więc konwencja zostaje **[DEDUKCJA]**.
 
-## Krok 4 ⏳ (propozycja z 2026-12-18): `hub/core/package.json`
+## Krok 4: propozycja z 2026-12-18 (zastąpiona, patrz „Kroki 4–7”): `hub/core/package.json`
 
 Plik `/home/tomcze15/smarthome/smart15/hub/core/package.json`:
 
@@ -156,6 +159,49 @@ Plik `/home/tomcze15/smarthome/smart15/hub/core/package.json`:
   jeszcze żadnej zależności, więc obie rzeczy przechodzą do kroku 5 (TypeScript).
 - Sprawdzenie po utworzeniu: `docker exec smart15-core-1 npm pkg get name private type`.
 
+## Kroki 4–7 ✅ (2026-12-18): środowisko narzędzi w `hub/core`, przygotowane przeze mnie
+
+WebStorm utworzył `package.json` ze swojego szablonu (`version`, `description`, `main`, zaślepka `test`,
+`repository` z adresem HTTPS, bez `type`). Omówione z userem, potem user przekazał podstawy mnie. Plik
+zastąpiony.
+
+| Plik | Co w nim jest i dlaczego |
+|---|---|
+| `package.json` | `name`, `private`, `type: module` (jak w propozycji kroku 4); `imports` `#/*` → `./src/*` (N2); skrypty `typecheck` (`tsc`), `lint`, `format`, `format:check`, `test` (`node --test`, N3), `check` (wszystko po kolei); narzędzia w `devDependencies` z dokładnymi wersjami. |
+| `.npmrc` | `save-exact=true`: każda kolejna paczka zapisze się z dokładną wersją. **[FAKT]** Prettier w instrukcji instalacji każe przypinać dokładną wersję, bo każde wydanie zmienia formatowanie. TypeScript i tak musi stać na 6.0 (N4b). |
+| `package-lock.json` | dokładne drzewo 98 paczek, tworzy npm. |
+| `tsconfig.json` | zestaw z próby 16.12 (notatka 16, sekcja 4) plus `noUncheckedIndexedAccess`. **[FAKT]** ta opcja dodaje `undefined` do odczytu z tablicy i słownika; nie wchodzi w `strict`. **[OPINIA]** pasuje do zakazu `!`: zamiast zgadywać, kod musi sprawdzić. `strict` wpisane jawnie, choć **[FAKT]** w TypeScript 6.0 jest domyślnie włączone. `types: ["node"]` konieczne, bo **[FAKT]** w 6.0 `types` domyślnie jest puste. |
+| `eslint.config.js` | `@eslint/js` recommended dla wszystkiego; dla `.ts` typescript-eslint `strictTypeChecked` (m.in. zakaz `any` i `!`) z informacją o typach; zakaz importów względnych w `src`; granice folderów F1 (notatka 16, sekcja 1) jako lista dozwolonych folderów; foldery `adapters/<nazwa>` i `entries/<nazwa>` odczytywane z dysku przy starcie ESLinta, więc nowy adapter dostaje granice bez dopisywania; wyjątek dla `test`, `it`, `describe`, `suite` z `node:test` w regule o nieobsłużonych obietnicach. Komunikaty po angielsku jak reszta kodu. |
+| `.prettierrc` | te same pięć ustawień co w SyncBite (bez wtyczki Tailwind): średniki, pojedyncze cudzysłowy, przecinki na końcu, szerokość 100, wcięcie 2. Wpisane jawnie, także te równe domyślnym. |
+| `.gitignore` (korzeń) | dopisane `node_modules/`. |
+
+Wersje (rejestr npm, 2026-12-18): `typescript@6.0.3` (najnowsza 7.1.2, ale **[FAKT]** typescript-eslint 8.76.0
+deklaruje `typescript >=4.8.4 <6.1.0`), `eslint@10.17.0`, `@eslint/js@10.0.1`, `typescript-eslint@8.76.0`,
+`prettier@3.10.3`, `@types/node@26.6.12`. `npm audit`: 0 podatności.
+
+Dlaczego nie pliki `.ts` na ustawienia: **[FAKT]** ESLint ładuje `eslint.config.ts` na Node tylko z dodatkową
+paczką `jiti` albo z flagą opisaną jako niestabilna. Dlatego `eslint.config.js`. Prettier: zwykły JSON jak w SyncBite.
+
+Dlaczego bez `eslint-config-prettier`: **[FAKT]** typescript-eslint: ani ESLint, ani typescript-eslint nie
+włączają reguł formatowania w zalecanych zestawach; `eslint-config-prettier` potrzebne dopiero, gdy takie
+reguły się pojawią.
+
+Wyniki sprawdzenia (kopia folderu w kontenerze, `/tmp/envcheck`, usunięta po sprawdzeniu):
+- Poprawne pliki (`contract`, `domain`, jeden test z importem `#/`): `npm run check` przechodzi w całości,
+  test przechodzi. Czyli Node 26 uruchamia TypeScript z importami `#/` i `node --test` sam znajduje `*.test.ts`.
+- Pierwsze uruchomienie znalazło problem: każde `test()` z `node:test` zgłaszane jako nieobsłużona obietnica
+  (`test()` zwraca obietnicę). Naprawione wyjątkiem z dokumentacji typescript-eslint (przykład dokładnie dla
+  `node:test`).
+- Pliki łamiące zasady zatrzymane: import z `domain` w adapterze, import względny, `any`, `!`, import z adaptera
+  w wejściu (ESLint); import typu bez `type`, odczyt z tablicy bez sprawdzenia, `enum` (tsc).
+- **[FAKT]** Pliki utworzone przez npm w kontenerze należą na dysku do usera (uid 1000). Zamyka
+  #do-sprawdzenia z kroku 2.
+- #pulapka Dopóki w `src` nie ma żadnego pliku, `npm run typecheck` (a więc i `check`) kończy się błędem
+  TS18003 „No inputs were found”. To oczekiwane; zniknie z pierwszym plikiem (model lampy).
+- #pulapka Granice adapterów i wejść ESLint czyta przy starcie. Edytor, który trzyma ESLinta w tle, po dodaniu
+  nowego folderu adaptera może potrzebować ponownego uruchomienia ESLinta. **[DEDUKCJA]**, niesprawdzone w WebStormie.
+- Nie sprawdzone: działanie ESLinta i Prettiera w WebStormie usera.
+
 ---
 
 ## Źródła
@@ -181,3 +227,13 @@ Czytane 2026-12-18.
   [Modules: TypeScript](https://nodejs.org/docs/latest-v26.x/api/typescript.html)
 - npm 11: [package.json](https://docs.npmjs.com/cli/v11/configuring-npm/package-json) ·
   [npm init](https://docs.npmjs.com/cli/v11/commands/npm-init)
+- ESLint: [Configuration Files, pliki TypeScript](https://eslint.org/docs/latest/use/configure/configuration-files) ·
+  typescript-eslint: [Typed linting](https://typescript-eslint.io/getting-started/typed-linting/) ·
+  [What about formatting?](https://typescript-eslint.io/users/what-about-formatting/) ·
+  [no-floating-promises](https://typescript-eslint.io/rules/no-floating-promises/) ·
+  [TypeOrValueSpecifier](https://typescript-eslint.io/packages/type-utils/type-or-value-specifier/)
+- Prettier: [Install](https://prettier.io/docs/install) · [Configuration](https://prettier.io/docs/configuration) ·
+  [Ignore](https://prettier.io/docs/ignore)
+- Node.js 26: [Test runner, domyślne wzorce](https://nodejs.org/docs/latest-v26.x/api/test.html)
+- TypeScript: [6.0, zmiany wartości domyślnych](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html) ·
+  [noUncheckedIndexedAccess](https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html)

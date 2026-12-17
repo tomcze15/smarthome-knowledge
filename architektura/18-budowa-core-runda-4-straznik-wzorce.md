@@ -125,6 +125,10 @@ zanim przejdziesz dalej; muszę go zrozumieć: co, po co i dlaczego”.
 - Następny krok dopiero, gdy poprzedni jest dla usera jasny.
 - Kto tworzy plik: user sam albo ja po jego „wpisz to” (tryb nauczyciela z 13.09.2026 zostaje) **[DEDUKCJA]**.
 - Proponowana kolejność kroków jest w Plance (karta „Budowa core”); w rozmowie zawsze tylko bieżący krok.
+- **Krok 1 (2026-12-17):** przed nim user wrócił do wątpliwości z F2 („każdy projekt ma swoje pliki budowania,
+  ignore… może lepiej to rozdzielić?”). Odpowiedź: te pliki są osobne w każdym folderze także w jednym
+  repozytorium; różnicę robi wspólna umowa `protocol`. User został przy jednym repozytorium.
+  ✅ Nazwa robocza folderu i repozytorium: **`smart15`**, miejsce `/home/tomcze15/smarthome/smart15`.
 
 ## 8. ⏳ Pytanie usera: system huba na Buildroot (otwarte, niepilne)
 

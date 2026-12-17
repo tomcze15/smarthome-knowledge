@@ -1,0 +1,78 @@
+# smart15: dziennik budowy, krok po kroku
+
+Zaczęty 2026-12-17. Źródło: rozmowy z userem przy kolejnych krokach, dokumentacje czytane w dniu kroku
+(lista na końcu) i stan komputera usera sprawdzony poleceniami tylko do odczytu.
+Legenda: [KONWENCJA-NOTATEK.md](../KONWENCJA-NOTATEK.md). Spis: [README.md](README.md).
+
+Projekt: `/home/tomcze15/smarthome/smart15` (nazwa robocza folderu i repozytorium). Decyzje, z których wynika:
+notatki [13](13-budowa-core-koncepcja.md) do [18](18-budowa-core-runda-4-straznik-wzorce.md).
+Lista kroków: zadania na karcie „Budowa core” w Plance.
+
+---
+
+## 🎯 Zasady pracy (słowa usera)
+
+- „Projekt, który chcę znać każdy kąt”: jeden krok = jeden plik albo jedna decyzja; najpierw co, po co
+  i dlaczego, potem plik; dalej dopiero po zrozumieniu (notatka 18, sekcja 7).
+- ✅ #decyzja (2026-12-17) **Cała praca w kontenerze.** User: „i tak rób na kontenerze wszystko, bo moje
+  środowisko a wydzielone specjalne to dwie różne kwestie”. Node na komputerze usera (24.6.0) nie jest
+  projektowi potrzebny i zostaje bez zmian.
+- Rzeczy, które user zna (git, npm), opisywać krótko. Po kroku 1: „z tym gitem to przesadziłeś”.
+
+## Krok 1 ✅ (2026-12-17): folder i puste repozytorium
+
+- User wykonał sam: `mkdir`, `git init -b main`. Gałąź `main`, bez commitów.
+- Stan po kroku: brak zdalnego repozytorium (`origin`); nieśledzony folder `.idea/` (edytor JetBrains).
+- User wkleił trzy komendy z GitHuba (`remote add` z adresem HTTPS, `branch -M main`, `push`), jeszcze nie
+  wykonane. `push` zadziała dopiero po pierwszym commicie. Repozytorium notatek łączy się przez SSH, a git
+  nie ma ustawionego zapamiętywania haseł, więc dla smart15 też adres SSH **[DEDUKCJA]**.
+  #do-sprawdzenia: czy repozytorium na GitHubie jest prywatne (stąd tego nie widać).
+
+## Krok 2 ⏳ (propozycja z 2026-12-17): `compose.yaml`, kontener roboczy z Node 26
+
+Plik `/home/tomcze15/smarthome/smart15/compose.yaml`:
+
+```yaml
+services:
+  core:
+    image: node:26.15.1-trixie-slim
+    init: true
+    working_dir: /app
+    volumes:
+      - ./hub/core:/app
+    command: sleep infinity
+```
+
+| Linia | Dlaczego |
+|---|---|
+| nazwa `compose.yaml`, w korzeniu | **[FAKT]** Docker podaje `compose.yaml` jako nazwę zalecaną, `docker-compose.yml` działa dla zgodności wstecz. **[OPINIA]** W korzeniu, bo to środowisko pracy nad całym repozytorium; `hub/deploy` zostaje na to, co pojedzie na huba. |
+| `26.15.1` | **[FAKT]** Node 26 jest LTS od 2026-10-28, wsparcie do 2029-04-30; najnowsza 26.15.1 (2026-12-17). **[OPINIA]** Dokładna wersja, żeby Node zmieniał się tylko po zmianie tej linii. |
+| `trixie` | **[FAKT]** Debian 13, obecne wydanie stabilne. |
+| `slim` | **[FAKT]** Obraz skompresowany 90 MB, pełny 452 MB (amd64) i 441 MB (arm64), Alpine 63 i 68 MB. Zespół obrazów Node poleca obraz pełny, o ile nie ma ograniczeń miejsca. **[OPINIA]** Hub ma mało miejsca, a nasze zależności nie wymagają kompilacji. |
+| nie Alpine | **[FAKT]** Alpine używa musl zamiast glibc. Node: Linux z glibc na x64 i arm64 to Tier 1, musl na x64 to Tier 2. |
+| `init: true` | **[FAKT]** Zalecenie docker-node: Node nie jest pisany jako pierwszy proces w kontenerze i nie reaguje wtedy poprawnie na sygnały. Docker czeka domyślnie 10 s, zanim zakończy kontener na siłę. |
+| `working_dir`, `volumes` | Folder `hub/core` z repozytorium widoczny w kontenerze jako `/app`. |
+| `command: sleep infinity` | Kontener tylko żyje, komendy uruchamiamy przez `docker exec`. Do zamiany na uruchomienie programu. |
+| brak `user: node` | **[FAKT]** docker-node zaleca użytkownika `node` (to będzie w obrazie na huba). **[FAKT z komputera usera]** SyncBite działa na Docker Desktop bez `user:`, a pliki utworzone w jego kontenerze należą na dysku do usera (uid 1000). #do-sprawdzenia: zachowanie Docker Desktop z `user: node`. |
+
+- **[FAKT]** Gdy folder po lewej stronie `volumes` nie istnieje, Docker tworzy go sam. Dlatego `hub/core`
+  user tworzy przed startem.
+- Komputer usera: Docker 28.1.1, Compose v5.5.1, bieżący kontekst `desktop-linux` (ten sam co SyncBite);
+  jest też kontekst `default`.
+
+---
+
+## Źródła
+
+Czytane 2026-12-17.
+
+- Docker: [Compose application model, nazwa pliku](https://docs.docker.com/compose/intro/compose-application-model/) ·
+  [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) ·
+  [docker container run](https://docs.docker.com/reference/cli/docker/container/run/) ·
+  [tagi obrazu node](https://hub.docker.com/_/node/tags)
+- Node.js: [harmonogram wydań](https://github.com/nodejs/Release/blob/main/schedule.json) ·
+  [lista wydań](https://nodejs.org/dist/index.json) ·
+  [BUILDING.md, wspierane platformy](https://github.com/nodejs/node/blob/main/BUILDING.md)
+- docker-node: [README, warianty obrazu](https://github.com/nodejs/docker-node/blob/main/README.md) ·
+  [Best Practices](https://github.com/nodejs/docker-node/blob/main/docs/BestPractices.md)
+- [Debian: wydania](https://www.debian.org/releases/)

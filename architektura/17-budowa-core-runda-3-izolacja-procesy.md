@@ -26,7 +26,8 @@ plik `/home/tomcze15/smarthome/reports/budowa-core.html`.
   przewidział). Propozycja: dwa progi (ostrzeżenie, potem koniec), liczby po pomiarze na hubie.
 - Testy odporności: user „na 1000% będziemy musieli mieć, bo stabilność tej apki to klucz do sukcesu”.
   Zapisane jako **wymaganie**.
-- ⏳ Czeka runda 4: K4c, S1, S2, F2, N4a, N4b (sekcja 10).
+- ✅ 2026-12-17: user odpowiedział na rundę 4. K4c, S1, F2, N4a, N4b zatwierdzone; S2 „chcę omówić”.
+  Ciąg dalszy i krytyka prób w [18](18-budowa-core-runda-4-straznik-wzorce.md).
 
 ## 1. Odpowiedzi usera z 17.12.2026 (runda 3)
 
@@ -155,7 +156,10 @@ z samych danych.
 - **`main.ts`:** plik, który tworzy moduły i łączy je ze sobą; ładowaniem adapterów zajmuje się nadzorca.
   Nazwa do zmiany w minutę. Szkic na stronie jest ilustracją, nie kodem projektu.
 
-## 10. ⏳ Decyzje czekające na usera (runda 4)
+## 10. Decyzje: odpowiedzi usera z 2026-12-17 (runda 4)
+
+✅ #decyzja (2026-12-17) K4c (osobne procesy), S1, F2, N4a, N4b: zatwierdzam. S2: chcę omówić, ciąg dalszy
+w [18](18-budowa-core-runda-4-straznik-wzorce.md). Brzmienia kart, na które user odpowiadał:
 
 - **K4c.** Każdy adapter w osobnym procesie pod nadzorcą; jeden kontener i jedno wdrożenie. Zastępuje „jeden
   program” z K4. Warianty na karcie: procesy, wątki, jeden program, omówić.

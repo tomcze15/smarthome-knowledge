@@ -201,6 +201,7 @@ Wyniki sprawdzenia (kopia folderu w kontenerze, `/tmp/envcheck`, usunięta po sp
 - #pulapka Granice adapterów i wejść ESLint czyta przy starcie. Edytor, który trzyma ESLinta w tle, po dodaniu
   nowego folderu adaptera może potrzebować ponownego uruchomienia ESLinta. **[DEDUKCJA]**, niesprawdzone w WebStormie.
 - Nie sprawdzone: działanie ESLinta i Prettiera w WebStormie usera.
+- Commit `007aefb chore: add TypeScript, ESLint and Prettier setup` (7 plików), za zgodą usera, wypchnięty.
 
 ---
 

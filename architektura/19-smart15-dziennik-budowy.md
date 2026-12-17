@@ -18,8 +18,8 @@ Lista kroków: zadania na karcie „Budowa core” w Plance.
   środowisko a wydzielone specjalne to dwie różne kwestie”. Node na komputerze usera (24.6.0) nie jest
   projektowi potrzebny i zostaje bez zmian.
 - Rzeczy, które user zna (git, npm), opisywać krótko. Po kroku 1: „z tym gitem to przesadziłeś”.
-- ✅ #decyzja (2026-12-18) **Podstawy i ustawienia narzędzi robię sam.** User: „takie podstawy,
-  konfiguracja Prettiera, ESLinta itp. — zrób sam, przygotuj całe środowisko”. **[OPINIA]** Moje odczytanie:
+- ✅ #decyzja (2026-12-18) **Podstawy i ustawienia narzędzi robię sam.** User: „takie podstawy itp
+  konfiguracja prettier eslinta itp... zrób sam przygotuj wszystko całe środowisko oki?”. **[OPINIA]** Moje odczytanie:
   narzędzia i ich ustawienia robię i melduję krótko; kod produktu (model, adaptery, środek) dalej krok po kroku.
 - ✅ #decyzja (2026-12-18) **Opisy commitów w smart15 tylko po angielsku.** User, po propozycji opisu
   po polsku: „tylko po angielsku commitujemy!”.
@@ -127,7 +127,7 @@ Plik `/home/tomcze15/smarthome/smart15/.gitignore`:
   `chore` w liście typów: zmiany, które nie ruszają kodu ani testów. User wykonał commit z przedrostkiem,
   więc konwencja zostaje **[DEDUKCJA]**.
 
-## Krok 4: propozycja z 2026-12-18 (zastąpiona, patrz „Kroki 4–7”): `hub/core/package.json`
+## Krok 4: propozycja z 2026-12-18 (zastąpiona, patrz „Kroki 4 do 7”): `hub/core/package.json`
 
 Plik `/home/tomcze15/smarthome/smart15/hub/core/package.json`:
 
@@ -159,7 +159,7 @@ Plik `/home/tomcze15/smarthome/smart15/hub/core/package.json`:
   jeszcze żadnej zależności, więc obie rzeczy przechodzą do kroku 5 (TypeScript).
 - Sprawdzenie po utworzeniu: `docker exec smart15-core-1 npm pkg get name private type`.
 
-## Kroki 4–7 ✅ (2026-12-18): środowisko narzędzi w `hub/core`, przygotowane przeze mnie
+## Kroki 4 do 7 ✅ (2026-12-18): środowisko narzędzi w `hub/core`, przygotowane przeze mnie
 
 WebStorm utworzył `package.json` ze swojego szablonu (`version`, `description`, `main`, zaślepka `test`,
 `repository` z adresem HTTPS, bez `type`). Omówione z userem, potem user przekazał podstawy mnie. Plik

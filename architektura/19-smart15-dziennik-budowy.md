@@ -18,6 +18,8 @@ Lista kroków: zadania na karcie „Budowa core” w Plance.
   środowisko a wydzielone specjalne to dwie różne kwestie”. Node na komputerze usera (24.6.0) nie jest
   projektowi potrzebny i zostaje bez zmian.
 - Rzeczy, które user zna (git, npm), opisywać krótko. Po kroku 1: „z tym gitem to przesadziłeś”.
+- ✅ #decyzja (2026-12-18) **Opisy commitów w smart15 tylko po angielsku.** User, po propozycji opisu
+  po polsku: „tylko po angielsku commitujemy!”.
 
 ## Krok 1 ✅ (2026-12-17): folder i puste repozytorium
 

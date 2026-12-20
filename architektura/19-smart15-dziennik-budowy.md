@@ -241,6 +241,16 @@ Zgoda usera 20.12 („tak”) na: krok 7a w checkliście, kartę „Agenci i ski
   emulatora jako przypadek testowy. Planka nie pozwala zmieniać punktów checklisty: nowe brzmienia dopisane
   na końcu, stare 9 i 10 do ręcznego usunięcia.
 
+
+## Krok 8 🔄 (od 2026-12-21): mały model lampy w `contract`
+
+- ✅ #decyzja (2026-12-21) **Numer urządzenia nadaje hub; części od razu** (jeden włącznik w części `main`).
+  Zapis i uzasadnienie: notatka [04](04-model-danych-urzadzen.md), sekcja 4. Pierwsza wersja pytania była dla
+  usera niezrozumiała („nic tu nie rozumiem”); druga, jako opcje A i B z przykładem wymiany lampy i tabelami
+  w bazie, zadziałała.
+- User zapytał, czy tego nie ominęliśmy. Nie: zasada z 27.10, rozmowa o „slocie” 22.11, a 15.12 user wybrał
+  kolejność „najpierw budowa core, model danych zaraz po niej”. Obie rzeczy były zapisane jako otwarte.
+
 ---
 
 ## Plan CI/CD (2026-12-20)

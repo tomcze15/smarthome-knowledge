@@ -72,6 +72,20 @@ ich na początku nie pokazuje. Urządzenie jednokanałowe ma po prostu jeden kan
 Powód: teraz kosztuje to prawie nic, a dodane później zmienia każdą warstwę — łącznie
 z uprawnieniami („domownik steruje tylko lewym gniazdem”). #pulapka
 
+### ✅ #decyzja (2026-12-21) Numer z huba i części od razu
+
+Podjęte przy kroku 8 budowy smart15 ([19](19-smart15-dziennik-budowy.md)). User: „no chyba tak przecież
+omawialiśmy wszystko”. Wcześniej: zasada z 27.10 (sekcja 3), rekomendacja kanałów (sekcja 4, „czeka na decyzję”)
+i rozmowa z 22.11 o „slocie” (rekord urządzenia w hubie; ponowne parowanie pod stary slot: „raczej tak”).
+
+- **Numer urządzenia nadaje hub.** Adres sprzętowy (np. adres Zigbee) to tylko informacja, skąd urządzenie
+  przyszło. Automatyzacje, uprawnienia i historia wskazują numer huba, więc wymiana spalonej lampy na nową
+  (inny adres) niczego nie psuje. Porównanie usera: klucz główny z bazy, nie e-mail jako klucz.
+- **Części od razu.** Każde urządzenie ma co najmniej jedną część; funkcje są przypięte do części. Jeden
+  włącznik trafia do części `main`, dwa do `left` i `right`. Aplikacja nie pokazuje `main`. „Kanały” z sekcji 4
+  to ta sama rzecz, w researchu 06e nazwana częściami. User sam zauważył, że funkcje to wiersze, nie kolumny
+  (setki funkcji).
+
 ## 5. Research z 2026-10-27
 
 Pełny research o modelach danych innych platform: [06a](06a-research-przeglad-platform.md) →

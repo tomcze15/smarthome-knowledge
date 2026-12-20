@@ -234,6 +234,12 @@ Zgoda usera 20.12 („tak”) na: krok 7a w checkliście, kartę „Agenci i ski
   Commit `3c51241 chore: add project rules and no-comments lint rule`, wypchnięty.
 - Pomysł usera 21.12: „zawsze najpierw testy mocki a później fizyczny sprzęt”. Zgodne z decyzją z 27.10
   w notatce [05](05-emulator-urzadzen.md) (emulator Zigbee2MQTT, najpierw laptop, potem sprzęt).
+- ✅ #decyzja (2026-12-21) **Makiety przed sprzętem.** User: „chyba spoko 🙂 a reszta ok działaj”.
+  Kroki 9 i 10 zmienione: 9 to Mosquitto w Dockerze i emulator Zigbee2MQTT z jedną lampą (stan, jasność),
+  10 to adapter lampy sprawdzany na emulatorze. Nowy krok 13: faza sprzętowa (Zigbee2MQTT z prawdziwym radiem
+  i lampą na RPi5, porównanie z emulatorem). Każde dziwactwo sprzętu znalezione w fazie 13 dopisujemy do
+  emulatora jako przypadek testowy. Planka nie pozwala zmieniać punktów checklisty: nowe brzmienia dopisane
+  na końcu, stare 9 i 10 do ręcznego usunięcia.
 
 ---
 

@@ -23,6 +23,14 @@ Lista kroków: zadania na karcie „Budowa core” w Plance.
   narzędzia i ich ustawienia robię i melduję krótko; kod produktu (model, adaptery, środek) dalej krok po kroku.
 - ✅ #decyzja (2026-12-18) **Opisy commitów w smart15 tylko po angielsku.** User, po propozycji opisu
   po polsku: „tylko po angielsku commitujemy!”.
+- ✅ #decyzja (2026-12-20) **Zero komentarzy w kodzie, bez wyjątków.** Zmienia P1c z notatki
+  [17](17-budowa-core-runda-3-izolacja-procesy.md): wyjątek z SyncBite („nieoczywiste dlaczego”) **nie obowiązuje**
+  w smart15. User: „bez wyjątków. CLEAN ARCHITECTURE, KISS, DRY, YAGNI, SOLID itd one sprawią ze kod będzie
+  czytelny i nie trzeba komentarz jak dajesz to znaczy że kod jest słaby!”. Te zasady (Clean Architecture,
+  KISS, DRY, YAGNI, SOLID) trafiają do zasad projektu. **[OPINIA]** „Dlaczego” niesie nazwa (stałej, funkcji,
+  testu), opis commita albo notatka. **[DOK]** Automat może tego pilnować: reguła ESLint widzi wszystkie
+  komentarze (`sourceCode.getAllComments()`, własna reguła w pliku ustawień), a `noInlineConfig` wyłącza
+  wyłączanie reguł komentarzem. Jeszcze nie dodane.
 
 ## Krok 1 ✅ (2026-12-17): folder i puste repozytorium
 

@@ -205,6 +205,48 @@ Wyniki sprawdzenia (kopia folderu w kontenerze, `/tmp/envcheck`, usunięta po sp
 
 ---
 
+## Plan CI/CD (2026-12-20)
+
+Ustalone w rozmowie 18.12 do 20.12 (user pisał z telefonu). User: „zapisz jako plan”. To plan, nie wykonane kroki.
+Wcześniejszy kierunek: notatka [10](10-omowienie-runda-3-proces-dane-kopie.md), sekcja 1 (CI/CD w małej wersji).
+
+- **Budowa raz, produkcja tylko uruchamia.** **[DOK]** Twelve-Factor, zasada V: budowa, wydanie i uruchomienie
+  ściśle rozdzielone; każde wydanie ma własny numer i się go nie zmienia. **[DEDUKCJA]** Dla hubów to obowiązek:
+  hub u klienta nie może sam pobierać kodu i budować (dostęp do repozytorium, różne wyniki budowy, dom bez huba
+  po nieudanej budowie). SyncBite dziś buduje na VPS (`git pull` i `docker compose up --build` w `deploy.sh`);
+  przy jednym serwerze to działa i zostaje bez zmian.
+- **CI w GitHub Actions.** Bez serwera; pula planu Free na prywatne repozytorium (około 2000 minut zwykłej
+  maszyny z Linuksem, notatka 10). Czas jednego sprawdzenia nie zmierzony.
+- **Gdy pula nie wystarczy:** własna maszyna dla GitHuba (self-hosted runner), nie Jenkins. **[DOK]** Darmowa
+  w GitHub Actions, płaci się za własny serwer; łączy się tylko na zewnątrz (HTTPS, port 443), więc w serwerze
+  niczego się nie otwiera. **[OPINIA]** Ten sam plik z krokami, nic do przepisania; na osobnej maszynie, nie
+  obok produkcji SyncBite.
+- **CD przez pobieranie (pull).** Hub i chmura same pytają magazyn obrazów o nową wersję, pobierają ją
+  i podmieniają. **[DEDUKCJA]** Dla hubów jedyna droga: stoją za routerem klienta, GitHub ich nie dosięgnie.
+  **[OPINIA]** Dla chmury na VPS to samo, jeden sposób na wszystko; wypychanie przez SSH wymagałoby otwarcia SSH
+  dla zmiennych adresów GitHuba (dziś SSH na VPS wpuszcza jeden domowy adres). Wzór już działa u usera: okno
+  serwisowe na VPS pobiera obrazy Postgresa, Redisa i cloudflared, podmienia najpierw na dev, potem na
+  produkcji, przy błędzie wraca do poprzedniego obrazu.
+- **Jenkins osobno, do nauki,** na komputerze usera w Dockerze (0 zł); nie buduje produkcji i nie dostaje
+  kluczy. **[OPINIA]** Nie na VPS z SyncBite: budowa zabiera pamięć produkcji, a włamanie do panelu Jenkinsa
+  daje maszynę z kluczami SyncBite (w tym Allegro).
+- Liczby z 18.12 i 20.12 **[DOK]**:
+  - Jenkins: minimum 256 MB pamięci, dla małego zespołu zalecane 4 GB i więcej; wymaga Javy 21 lub nowszej;
+    w 2026 roku 12 komunikatów o lukach bezpieczeństwa.
+  - OVH VPS-1 (2 rdzenie, 4 GB): 16,32 zł netto miesięcznie; VPS-2 (4 rdzenie, 8 GB): 30,77 zł netto.
+  - Google Compute Engine, region Iowa: e2-medium 0,0335 USD za godzinę (około 101 zł netto miesięcznie przy
+    pracy bez przerwy), e2-standard-2 0,067 USD (około 203 zł). Darmowe e2-micro: 1 GB pamięci, tylko USA.
+    Google Cloud Build: 2500 darmowych minut miesięcznie, potem 0,006 USD za minutę. Kurs NBP z 18.12: 4,1458.
+  - #pulapka Flutter na Androida: w piaskownicy `sandbox-app` Gradle ma limit pamięci 8 GB (`-Xmx8G`
+    w `android/gradle.properties`). To górny limit, nie zmierzone zużycie. Aplikację na iPhone'a buduje tylko
+    komputer z macOS.
+- #do-sprawdzenia Mender, RAUC, SWUpdate (aktualizacje urządzeń w domach): nie porównane; razem z systemem
+  huba (temat 14).
+- #pulapka CI na GitHubie dodać dopiero z pierwszym plikiem w `src`: do tego czasu `npm run typecheck` kończy
+  się błędem TS18003 i każde sprawdzenie byłoby czerwone.
+
+---
+
 ## Źródła
 
 Czytane 2026-12-17.
@@ -238,3 +280,19 @@ Czytane 2026-12-18.
 - Node.js 26: [Test runner, domyślne wzorce](https://nodejs.org/docs/latest-v26.x/api/test.html)
 - TypeScript: [6.0, zmiany wartości domyślnych](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html) ·
   [noUncheckedIndexedAccess](https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html)
+
+Czytane 2026-12-18 i 2026-12-20.
+
+- [Twelve-Factor App, V. Build, release, run](https://12factor.net/build-release-run)
+- Jenkins: [Linux, wymagania sprzętowe](https://www.jenkins.io/doc/book/installing/linux/) ·
+  [Java](https://www.jenkins.io/doc/book/platform-information/support-policy-java/) ·
+  [komunikaty bezpieczeństwa](https://www.jenkins.io/security/advisories/)
+- Google Cloud: [Cloud Build, cennik](https://cloud.google.com/build/pricing) ·
+  [maszyny ogólnego przeznaczenia, cennik](https://cloud.google.com/products/compute/pricing/general-purpose) ·
+  [dyski, cennik](https://cloud.google.com/compute/disks-image-pricing) ·
+  [darmowe produkty](https://cloud.google.com/free/docs/free-cloud-features)
+- [OVHcloud VPS, ceny w Polsce](https://www.ovhcloud.com/pl/vps/) ·
+  [NBP, kurs USD z 18.12](https://api.nbp.pl/api/exchangerates/rates/a/usd/2026-12-18/)
+- GitHub: [rozliczanie Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) ·
+  [self-hosted runners](https://docs.github.com/en/actions/concepts/runners/self-hosted-runners) ·
+  [self-hosted runners, wymagania](https://docs.github.com/en/actions/reference/runners/self-hosted-runners)

@@ -212,7 +212,7 @@ Wyniki sprawdzenia (kopia folderu w kontenerze, `/tmp/envcheck`, usunięta po sp
 - Commit `007aefb chore: add TypeScript, ESLint and Prettier setup` (7 plików), za zgodą usera, wypchnięty.
 
 
-## Krok 7a 🔄 (2026-12-20): zasady w `CLAUDE.md` i reguła ESLint bez komentarzy
+## Krok 7a ✅ (2026-12-20, zakończony 2026-12-21): zasady w `CLAUDE.md` i reguła ESLint bez komentarzy
 
 Zgoda usera 20.12 („tak”) na: krok 7a w checkliście, kartę „Agenci i skille w smart15” w Plance, projekt
 `CLAUDE.md` i reguły ESLint do akceptacji, bez commita. User 20.12: Fable odpada, za drogi.
@@ -227,6 +227,13 @@ Zgoda usera 20.12 („tak”) na: krok 7a w checkliście, kartę „Agenci i ski
   kontenera nie ma). Do sprawdzenia po włączeniu: kopia folderu w kontenerze z plikiem z komentarzem
   (ma być zatrzymany), potem `npm run check` w prawdziwym folderze.
 - Pliki niezacommitowane, czekają na akceptację.
+- 2026-12-21: user zaakceptował całość, z dwiema zasadami z SyncBite: „załóżmy że git bo dużo tego a chcę
+  iść dalej”. Sprawdzone po włączeniu Docker Desktop (kontener stał zatrzymany, uruchomiony `docker start`):
+  na kopii w kontenerze cztery komentarze zatrzymane, `eslint-disable` zignorowany z ostrzeżeniem, poprawne
+  pliki przechodzą; w prawdziwym folderze lint, Prettier i testy przechodzą, typecheck dalej TS18003.
+  Commit `3c51241 chore: add project rules and no-comments lint rule`, wypchnięty.
+- Pomysł usera 21.12: „zawsze najpierw testy mocki a później fizyczny sprzęt”. Zgodne z decyzją z 27.10
+  w notatce [05](05-emulator-urzadzen.md) (emulator Zigbee2MQTT, najpierw laptop, potem sprzęt).
 
 ---
 

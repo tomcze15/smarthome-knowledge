@@ -211,6 +211,23 @@ Wyniki sprawdzenia (kopia folderu w kontenerze, `/tmp/envcheck`, usunięta po sp
 - Nie sprawdzone: działanie ESLinta i Prettiera w WebStormie usera.
 - Commit `007aefb chore: add TypeScript, ESLint and Prettier setup` (7 plików), za zgodą usera, wypchnięty.
 
+
+## Krok 7a 🔄 (2026-12-20): zasady w `CLAUDE.md` i reguła ESLint bez komentarzy
+
+Zgoda usera 20.12 („tak”) na: krok 7a w checkliście, kartę „Agenci i skille w smart15” w Plance, projekt
+`CLAUDE.md` i reguły ESLint do akceptacji, bez commita. User 20.12: Fable odpada, za drogi.
+
+- `CLAUDE.md` w katalogu głównym smart15: zasady kodu, budowa `src` z granicami importów, zasady pracy,
+  komendy. Zebrane z notatek 14 do 19. Dwie zasady wziąłem z SyncBite bez osobnego omówienia w smart15:
+  pełne nazwy bez skrótów i wczesne wyjście zamiast zagnieżdżeń. Do potwierdzenia przez usera.
+- `hub/core/eslint.config.js`: własna reguła `project/no-comments` zgłasza każdy komentarz
+  (`sourceCode.getAllComments()`), `noInlineConfig: true` wyłącza wyłączanie reguł komentarzem. Kopia pliku
+  sprzed zmiany w scratchpadzie sesji.
+- Nie sprawdzone: kontener `smart15-core-1` nie działał 20.12 (Docker Desktop wyłączony, na drugim demonie
+  kontenera nie ma). Do sprawdzenia po włączeniu: kopia folderu w kontenerze z plikiem z komentarzem
+  (ma być zatrzymany), potem `npm run check` w prawdziwym folderze.
+- Pliki niezacommitowane, czekają na akceptację.
+
 ---
 
 ## Plan CI/CD (2026-12-20)
